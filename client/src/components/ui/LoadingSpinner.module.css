@@ -12,6 +12,7 @@
 .black { border-color: rgba(0,0,0,0.12); border-top-color: var(--color-black); }
 .gold  { border-color: rgba(201,169,110,0.2); border-top-color: var(--color-gold); }
 .white { border-color: rgba(255,255,255,0.2); border-top-color: var(--color-white); }
+.purple { border-color: rgba(92,23,229,0.2); border-top-color: #5C17E5; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .srOnly {
   position: absolute; width: 1px; height: 1px;

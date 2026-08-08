@@ -4,7 +4,7 @@ import styles from './LoadingSpinner.module.css';
 
 interface LoadingSpinnerProps {
   size?: 'sm' | 'md' | 'lg';
-  color?: 'black' | 'gold' | 'white';
+  color?: 'black' | 'gold' | 'white' | 'purple';
   label?: string;
 }
 
