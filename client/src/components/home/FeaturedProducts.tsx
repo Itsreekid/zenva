@@ -68,9 +68,10 @@ export default function FeaturedProducts() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {products.map(product => {
-            const hasDiscount = product.discount != null && product.discount > 0;
+            const discount = product.discount ?? 0;
+            const hasDiscount = discount > 0;
             const discountedPrice = hasDiscount && product.price != null
-              ? Math.round(product.price * (1 - product.discount / 100))
+              ? Math.round(product.price * (1 - discount / 100))
               : null;
               
             return (
