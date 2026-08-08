@@ -47,6 +47,7 @@ export interface Product {
   quantity_breaks?: QuantityBreak[] | null;
   is_active?: boolean;
   allow_unlimited_stock?: boolean;
+  bestseller?: boolean;
   // joined
   categories?: Category | null;
 }
