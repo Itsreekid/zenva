@@ -33,7 +33,7 @@
   font-family: var(--font-editorial);
   font-size: 1.5rem;
   letter-spacing: 0.1em;
-  color: var(--color-gold);
+  color: #5C17E5;
 }
 
 .nav {
@@ -62,7 +62,7 @@
 }
 
 .navItem[data-active="true"] {
-  background-color: var(--color-gold);
+  background-color: #5C17E5;
   color: white;
 }
 
@@ -172,7 +172,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background-color: var(--color-gold);
+  background-color: #5C17E5;
   color: white;
   display: flex;
   align-items: center;

@@ -16,7 +16,7 @@ export async function uploadImageToR2(
   file: File,
   folder: UploadFolder = 'products',
 ): Promise<string> {
-  await validateSquareImage(file);
+  // await validateSquareImage(file); // Removed strict 1:1 ratio requirement
 
   const fileName = `${Date.now()}_${crypto.randomUUID()}.${getExtension(file)}`;
 

@@ -15,7 +15,7 @@
 }
 
 .metricCard.accent {
-  background: var(--color-black);
+  background: #5C17E5; /* Electric purple */
   color: white;
   border: none;
 }
@@ -39,7 +39,7 @@
 }
 
 .accent .metricValue {
-  color: var(--color-gold);
+  color: #F8F6FF; /* Very light purple */
 }
 
 .metricSub {
@@ -106,7 +106,7 @@
 
 .tariffVal {
   font-weight: 700;
-  color: var(--color-gold);
+  color: #1E0A3C; /* Deep navy/purple */
   white-space: nowrap;
 }
 
@@ -160,7 +160,7 @@
   width: 90px;
   padding: 4px 8px;
   border-radius: 6px;
-  border: 1px solid var(--color-gold);
+  border: 1px solid #5C17E5;
   font-size: 13px;
   background: white;
   outline: none;
@@ -171,8 +171,8 @@
   padding: 4px 10px;
   border-radius: 6px;
   border: none;
-  background: var(--color-gold);
-  color: #000;
+  background: #5C17E5;
+  color: #fff;
   font-weight: 700;
   cursor: pointer;
   font-size: 14px;

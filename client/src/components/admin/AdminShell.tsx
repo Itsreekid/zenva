@@ -34,18 +34,18 @@ export default function AdminShell({ role, children }: Props) {
     return () => { document.body.style.overflow = ''; };
   }, [sidebarOpen]);
 
-  const NavLink = ({ href, icon: Icon, children, exact = false }: any) => {
-    const isActive = exact ? pathname === href : pathname.startsWith(href);
-    return (
-      <Link 
-        href={href} 
-        className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors font-medium ${isActive ? 'bg-nyvara-gold text-white shadow-md' : 'text-gray-300 hover:bg-white/10 hover:text-white'}`}
-      >
-        <Icon size={20} />
-        <span>{children}</span>
-      </Link>
-    );
-  };
+    const NavLink = ({ href, icon: Icon, children, exact = false }: any) => {
+      const isActive = exact ? pathname === href : pathname.startsWith(href);
+      return (
+        <Link 
+          href={href} 
+          className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors font-medium ${isActive ? 'bg-[#5C17E5] text-white shadow-md' : 'text-gray-300 hover:bg-white/10 hover:text-white'}`}
+        >
+          <Icon size={20} />
+          <span>{children}</span>
+        </Link>
+      );
+    };
 
   return (
     <div className="flex h-screen bg-gray-50 text-gray-900 overflow-hidden font-sans">
@@ -64,10 +64,12 @@ export default function AdminShell({ role, children }: Props) {
 
       {/* Sidebar */}
       <aside 
-        className={`fixed inset-y-0 left-0 z-50 w-72 bg-nyvara-charcoal text-white transform transition-transform duration-300 ease-in-out md:relative md:translate-x-0 flex flex-col shadow-2xl ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}
+        className={`fixed inset-y-0 left-0 z-50 w-72 bg-[#1E0A3C] text-white transform transition-transform duration-300 ease-in-out md:relative md:translate-x-0 flex flex-col shadow-2xl ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}
       >
-        <div className="flex items-center justify-between h-20 px-6 bg-black/50 border-b border-white/10">
-          <div className="text-2xl font-bold tracking-[0.2em] text-nyvara-gold">NYVARA</div>
+        <div className="flex items-center justify-between h-20 px-6 bg-black/30 border-b border-white/10">
+          <div className="flex items-center">
+            <img src="/logo.png" alt="Zenva Logo" className="h-8 w-auto object-contain brightness-0 invert" />
+          </div>
           <button className="md:hidden text-gray-400 hover:text-white p-2" onClick={() => setSidebarOpen(false)}>
             <X size={24} />
           </button>
@@ -113,9 +115,9 @@ export default function AdminShell({ role, children }: Props) {
           <div className="flex items-center gap-3">
             <div className="flex flex-col items-end">
               <span className="text-sm font-semibold text-gray-900">{isAdmin ? 'Admin' : 'Employé'}</span>
-              <span className="text-xs text-gray-500">NYVARA Team</span>
+              <span className="text-xs text-gray-500">Zenva Team</span>
             </div>
-            <div className="w-10 h-10 rounded-full bg-nyvara-gold flex items-center justify-center text-white font-bold shadow-md">
+            <div className="w-10 h-10 rounded-full bg-[#5C17E5] flex items-center justify-center text-white font-bold shadow-md">
               {isAdmin ? 'A' : 'E'}
             </div>
           </div>

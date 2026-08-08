@@ -56,61 +56,38 @@ export default function FilterSidebar({ filters, onChange, onReset }: FilterSide
         )}
       </div>
 
-      {/* Gender */}
-      <div className={styles.section}>
-        <button className={styles.sectionToggle} onClick={() => toggle('gender')}>
-          <span>Genre</span>
-          {openSections.gender ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-        </button>
-        {openSections.gender && (
-          <div className={styles.options}>
-            {GENDERS.map(g => (
-              <label key={g.value} className={styles.optionLabel}>
-                <input
-                  type="radio"
-                  name="gender"
-                  value={g.value}
-                  checked={(filters.gender ?? 'all') === g.value}
-                  onChange={() => onChange({ ...filters, gender: g.value })}
-                  className={styles.radio}
-                />
-                <span className={styles.optionText}>{g.label}</span>
-              </label>
-            ))}
-          </div>
-        )}
-      </div>
+      {/* Gender filter removed as per request */}
 
       {/* Category */}
-      <div className={styles.section}>
-        <button className={styles.sectionToggle} onClick={() => toggle('category')}>
+      <div className="mb-6">
+        <button className="flex w-full justify-between items-center text-sm font-bold text-[#1e1035] uppercase tracking-wider mb-3" onClick={() => toggle('category')}>
           <span>Catégorie</span>
           {openSections.category ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
         </button>
         {openSections.category && (
-          <div className={styles.options}>
-            <label className={styles.optionLabel}>
+          <div className="space-y-3 pl-1">
+            <label className="flex items-center gap-3 mb-2.5 cursor-pointer group">
               <input
                 type="radio"
                 name="category"
                 value=""
                 checked={!filters.category_id}
                 onChange={() => onChange({ ...filters, category_id: undefined })}
-                className={styles.radio}
+                className="accent-purple-600 w-4 h-4 cursor-pointer"
               />
-              <span className={styles.optionText}>Toutes les catégories</span>
+              <span className="text-gray-600 group-hover:text-[#1e1035] cursor-pointer text-sm transition-colors">Toutes les catégories</span>
             </label>
             {!loading && categories.map(cat => (
-              <label key={cat.id} className={styles.optionLabel}>
+              <label key={cat.id} className="flex items-center gap-3 mb-2.5 cursor-pointer group">
                 <input
                   type="radio"
                   name="category"
                   value={cat.id}
                   checked={filters.category_id === cat.id}
                   onChange={() => onChange({ ...filters, category_id: cat.id })}
-                  className={styles.radio}
+                  className="accent-purple-600 w-4 h-4 cursor-pointer"
                 />
-                <span className={styles.optionText}>{cat.name}</span>
+                <span className="text-gray-600 group-hover:text-[#1e1035] cursor-pointer text-sm transition-colors">{cat.name}</span>
               </label>
             ))}
           </div>
@@ -118,34 +95,34 @@ export default function FilterSidebar({ filters, onChange, onReset }: FilterSide
       </div>
 
       {/* Price */}
-      <div className={styles.section}>
-        <button className={styles.sectionToggle} onClick={() => toggle('price')}>
+      <div className="mb-6">
+        <button className="flex w-full justify-between items-center text-sm font-bold text-[#1e1035] uppercase tracking-wider mb-3" onClick={() => toggle('price')}>
           <span>Fourchette de prix</span>
           {openSections.price ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
         </button>
         {openSections.price && (
-          <div className={styles.options}>
-            <label className={styles.optionLabel}>
+          <div className="space-y-3 pl-1">
+            <label className="flex items-center gap-3 cursor-pointer group">
               <input
                 type="radio"
                 name="price"
                 value=""
                 checked={!selectedPriceRange}
                 onChange={() => onChange({ ...filters, min_price: undefined, max_price: undefined })}
-                className={styles.radio}
+                className="accent-purple-600 w-4 h-4 cursor-pointer"
               />
-              <span className={styles.optionText}>Tout prix</span>
+              <span className="text-gray-600 group-hover:text-[#1e1035] cursor-pointer text-sm transition-colors">Tout prix</span>
             </label>
             {PRICE_RANGES.map(r => (
-              <label key={r.label} className={styles.optionLabel}>
+              <label key={r.label} className="flex items-center gap-3 cursor-pointer group">
                 <input
                   type="radio"
                   name="price"
                   checked={selectedPriceRange?.label === r.label}
                   onChange={() => onChange({ ...filters, min_price: r.min, max_price: r.max })}
-                  className={styles.radio}
+                  className="accent-purple-600 w-4 h-4 cursor-pointer"
                 />
-                <span className={styles.optionText}>{r.label}</span>
+                <span className="text-gray-600 group-hover:text-[#1e1035] cursor-pointer text-sm transition-colors">{r.label}</span>
               </label>
             ))}
           </div>

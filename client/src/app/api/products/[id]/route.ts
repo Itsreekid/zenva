@@ -46,10 +46,47 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   }
 }
 
+import { DeleteObjectCommand } from '@aws-sdk/client-s3';
+import { getR2Client } from '@/lib/r2';
+
 export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
+    
+    // Fetch product and its gallery images to get the URLs
+    const [product] = await sql`SELECT image_url FROM products WHERE id = ${id}`;
+    const gallery = await sql`SELECT image_url FROM product_images WHERE product_id = ${id}`;
+    
+    const r2PublicUrl = (process.env.R2_PUBLIC_URL ?? 'https://pub-96ecbfcde03642529999eddf062d31f5.r2.dev').replace(/\/$/, '');
+    const bucket = process.env.R2_BUCKET_NAME ?? 'nyvara';
+    
+    const urlsToDelete = [];
+    if (product && product.image_url) urlsToDelete.push(product.image_url);
+    for (const img of gallery) {
+      if (img.image_url) urlsToDelete.push(img.image_url);
+    }
+    
+    // Delete images from Cloudflare R2
+    for (const url of urlsToDelete) {
+      if (url.startsWith(r2PublicUrl)) {
+        try {
+          const key = decodeURIComponent(url.replace(`${r2PublicUrl}/`, ''));
+          const command = new DeleteObjectCommand({
+            Bucket: bucket,
+            Key: key,
+          });
+          await getR2Client().send(command);
+        } catch (s3Err) {
+          console.error(`Failed to delete S3 object for url ${url}:`, s3Err);
+        }
+      }
+    }
+    
+    // The database deletion will automatically cascade and delete product_images rows if the foreign key is set up with ON DELETE CASCADE.
+    // Otherwise, we should delete them explicitly. Let's do it explicitly to be safe.
+    await sql`DELETE FROM product_images WHERE product_id = ${id}`;
     await sql`DELETE FROM products WHERE id = ${id}`;
+    
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error('[DELETE /api/products/:id] Error:', err);

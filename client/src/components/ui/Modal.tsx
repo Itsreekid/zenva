@@ -11,9 +11,10 @@ interface ModalProps {
   title?: string;
   children: React.ReactNode;
   size?: 'sm' | 'md' | 'lg';
+  footer?: React.ReactNode;
 }
 
-export default function Modal({ isOpen, onClose, title, children, size = 'md' }: ModalProps) {
+export default function Modal({ isOpen, onClose, title, children, size = 'md', footer }: ModalProps) {
   const [mounted, setMounted] = useState(false);
 
   const handleKey = useCallback((e: KeyboardEvent) => {
@@ -40,13 +41,18 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md' }:
   return createPortal(
     <div className={styles.overlay} onClick={onClose} role="dialog" aria-modal="true">
       <div className={`${styles.modal} ${styles[size]}`} onClick={e => e.stopPropagation()}>
-        <div className={styles.header}>
-          {title && <h3 className={styles.title}>{title}</h3>}
-          <button className={styles.close} onClick={onClose} aria-label="Close modal">
+        <div className="sticky top-0 z-50 bg-white border-b border-gray-100 flex items-center justify-between px-6 py-4">
+          {title && <h3 className="font-semibold text-lg text-gray-800">{title}</h3>}
+          <button className="flex items-center justify-center w-8 h-8 rounded-full text-gray-500 hover:bg-gray-100 transition-colors" onClick={onClose} aria-label="Close modal">
             <X size={18} />
           </button>
         </div>
-        <div className={styles.body}>{children}</div>
+        <div className="max-h-[75vh] overflow-y-auto p-6 space-y-5">{children}</div>
+        {footer && (
+          <div className="sticky bottom-0 z-50 bg-white border-t border-gray-100 px-6 py-4">
+            {footer}
+          </div>
+        )}
       </div>
     </div>,
     document.body

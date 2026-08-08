@@ -96,19 +96,26 @@ export default function TrackOrderPage() {
   return (
     <div className={styles.page}>
       <div className={styles.inner}>
-        <h1 className={styles.title}>Suivi de commande</h1>
+        <h1 className="font-editorial text-4xl md:text-5xl text-center mb-6 text-gray-900">Suivi de commande</h1>
         
-        <div className={styles.orderInfo}>
-          Numéro de suivi : <strong>{order.cosmos_barcode || `NYV-${order.id.slice(0, 8).toUpperCase()}`}</strong><br/>
-          Affiché pour : <strong>{order.customer_name}</strong>
+        <div className="text-center text-sm text-gray-500 mb-12 leading-relaxed">
+          Numéro de suivi : <strong className="font-medium text-gray-900">{order.cosmos_barcode || `NYV-${order.id.slice(0, 8).toUpperCase()}`}</strong><br/>
+          Affiché pour : <strong className="font-medium text-gray-900">{order.customer_name}</strong>
         </div>
 
-        <div className={styles.trackContainer}>
+        <div className="bg-white border border-purple-100 shadow-xl shadow-purple-900/5 rounded-2xl p-8 md:p-12 relative mb-12">
           {/* Progress Visuals */}
-          <div className={styles.progressWrapper} style={{ '--fill-percent': `${fillPercentage}%` } as React.CSSProperties}>
+          <div className="relative flex flex-col md:flex-row justify-between mb-16 z-10 gap-8 md:gap-0 pl-6 md:pl-0">
             {/* Desktop Horizontal Line / Mobile Vertical Line */}
-            <div className={styles.progressLineBg} />
-            <div className={styles.progressLineFill} />
+            <div className="absolute left-[39px] md:left-[5%] md:right-[5%] top-0 bottom-0 md:top-6 md:bottom-auto w-[2px] md:w-auto md:h-[2px] bg-gray-200 -z-10" />
+            
+            <div 
+              className="absolute left-[39px] md:left-[5%] top-0 md:top-6 w-[2px] md:w-auto md:h-[2px] bg-purple-600 -z-10 transition-all duration-500 ease-in-out"
+              style={{
+                height: typeof window !== 'undefined' && window.innerWidth < 768 ? `${fillPercentage}%` : '2px',
+                width: typeof window !== 'undefined' && window.innerWidth >= 768 ? `${fillPercentage}%` : '2px'
+              }}
+            />
 
             {/* Stages */}
             {STAGES.map((stage, index) => {
@@ -118,31 +125,56 @@ export default function TrackOrderPage() {
               const Icon = stage.icon;
               
               return (
-                <div 
-                  key={stage.id} 
-                  className={`${styles.stage} ${isCompleted ? styles.completed : ''} ${isActive ? styles.active : ''}`}
-                >
-                  <div className={styles.dot}>
-                    <Icon size={20} strokeWidth={isActive || isCompleted ? 2.5 : 2} />
-                  </div>
-                  <div className={styles.stageText}>{stage.label}</div>
+                <div key={stage.id} className="flex flex-row md:flex-col items-center gap-4 md:gap-2 relative w-full md:w-auto">
+                  {isActive ? (
+                    <div className="w-12 h-12 shrink-0 rounded-full border-2 border-purple-600 bg-purple-50 flex items-center justify-center text-purple-700 shadow-sm relative z-10">
+                      <Icon className="w-5 h-5" strokeWidth={2.5} />
+                    </div>
+                  ) : isCompleted ? (
+                    <div className="w-12 h-12 shrink-0 rounded-full border-2 border-purple-600 bg-purple-600 flex items-center justify-center text-white relative z-10">
+                      <Icon className="w-5 h-5" strokeWidth={2.5} />
+                    </div>
+                  ) : (
+                    <div className="w-12 h-12 shrink-0 rounded-full border-2 border-gray-200 bg-white flex items-center justify-center text-gray-400 relative z-10">
+                      <Icon className="w-5 h-5" strokeWidth={2} />
+                    </div>
+                  )}
+
+                  {isActive ? (
+                    <span className="bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1 rounded-full text-center">
+                      {stage.label}
+                    </span>
+                  ) : isCompleted ? (
+                    <span className="text-purple-600 text-xs font-semibold px-3 py-1 text-center">
+                      {stage.label}
+                    </span>
+                  ) : (
+                    <span className="text-gray-400 text-xs font-medium px-3 py-1 text-center">
+                      {stage.label}
+                    </span>
+                  )}
                 </div>
               );
             })}
           </div>
 
           {/* Status Details */}
-          <div className={styles.statusMessage}>
-            <div className={styles.statusLabel}>État actuel :</div>
-            <h2 className={styles.statusTitle}>{STAGES[currentLevel - 1].label}</h2>
-            <p className={styles.statusDesc}>
-              <strong>Description :</strong> {STAGES[currentLevel - 1].desc}
+          <div className="text-center border-t border-gray-100 pt-10">
+            <div className="text-[15px] font-semibold text-gray-900 mb-1">État actuel :</div>
+            <h2 className="font-editorial text-[#1e1035] font-extrabold text-2xl tracking-wide uppercase mb-3">
+              {STAGES[currentLevel - 1].label}
+            </h2>
+            <p className="text-gray-600 font-medium text-sm leading-relaxed max-w-md mx-auto">
+              {STAGES[currentLevel - 1].desc}
             </p>
           </div>
         </div>
 
-        <div className={styles.actionRow}>
-          <Link href="/shop" className={styles.returnBtn}>
+        <div className="text-center mt-12">
+          <Link 
+            href="/shop" 
+            className="inline-flex items-center justify-center bg-[#1e1035] hover:bg-[#2a1748] text-white font-bold py-3 px-8 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.98] text-sm tracking-wide uppercase"
+          >
             Retour à la boutique
           </Link>
         </div>

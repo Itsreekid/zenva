@@ -4,16 +4,15 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { ShoppingBag, Heart, Search, Menu, X, ArrowRight } from 'lucide-react';
+import { ShoppingBag, Heart, Search, Menu, X, ArrowRight, User } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import CartDrawer from '@/components/cart/CartDrawer';
-import styles from './Navbar.module.css';
 
 const NAV_LINKS = [
-  { href: '/', label: 'Accueil' },
-  { href: '/shop', label: 'Boutique' },
-  { href: '/track', label: 'Suivi' },
+  { href: '/', label: 'Home' },
+  { href: '/shop', label: 'Hair Tools' },
+  { href: '/track', label: 'Accessories' },
 ];
 
 export default function Navbar() {
@@ -27,105 +26,104 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Detect scroll
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
 
-  // Close on route change
   useEffect(() => { setMenuOpen(false); setSearchOpen(false); }, [pathname]);
 
   if (pathname.startsWith('/admin')) return null;
 
   return (
     <>
-      <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
-        <div className={styles.inner}>
-
-          {/* Left — Nav Links (desktop) */}
-          <nav className={styles.navLinks} aria-label="Main navigation">
-            {NAV_LINKS.map(link => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`${styles.navLink} ${pathname === link.href ? styles.active : ''}`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-
-          {/* Center — Logo */}
-          <Link href="/" className={styles.logoWrapper} aria-label="Nyvara Home">
-            <Image
-              src="/logotop-n.png"
-              alt="NYVARA"
-              width={70}
-              height={70}
-              style={{ objectFit: 'contain' }}
-              priority
-            />
-          </Link>
-
-          {/* Right — Icons */}
-          <div className={styles.actions}>
-            <button
-              className={`${styles.iconBtn} ${styles.hideOnMobile}`}
-              onClick={() => setSearchOpen(s => !s)}
-              aria-label="Rechercher"
-            >
-              <Search size={18} />
-            </button>
-
-            <Link href="/wishlist" className={`${styles.iconBtn} ${styles.hideOnMobile}`} aria-label={`Wishlist (${wishlistItems.length})`}>
-              <Heart size={18} />
-              {wishlistItems.length > 0 && (
-                <span className={styles.badge}>{wishlistItems.length}</span>
-              )}
+      <nav className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? 'bg-[#F4F0FF]/90 backdrop-blur-md border-b border-[#D4C6FF]/30' : 'bg-transparent'}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-20">
+            {/* Logo */}
+            <Link href="/" className="flex-shrink-0 flex items-center cursor-pointer">
+              <Image
+                src="/logo.png"
+                alt="Logo"
+                width={150}
+                height={50}
+                style={{ width: '150px', height: 'auto', objectFit: 'contain' }}
+                priority
+              />
             </Link>
 
-            <button
-              className={styles.iconBtn}
-              onClick={() => setCartOpen(true)}
-              aria-label={`Panier (${itemCount})`}
-            >
-              <ShoppingBag size={18} />
-              {itemCount > 0 && (
-                <span className={styles.badge}>{itemCount}</span>
-              )}
-            </button>
+            {/* Desktop Menu */}
+            <div className="hidden md:flex space-x-8 items-center">
+              {NAV_LINKS.map(link => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`font-medium transition-colors ${pathname === link.href
+                      ? 'text-[#8B5CF6]'
+                      : 'text-[#1E0A3C] hover:text-[#8B5CF6]'
+                    }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <a href="#" className="text-[#1E0A3C]/50 font-medium hover:text-[#8B5CF6] transition-colors relative">
+                Skincare
+                <span className="absolute -top-3 -right-6 bg-[#EBE4FF] text-[#1E0A3C] text-[10px] font-bold px-2 py-0.5 rounded-full">SOON</span>
+              </a>
+            </div>
 
-            {/* Hamburger — mobile only */}
-            <button
-              className={`${styles.iconBtn} ${styles.hamburger}`}
-              onClick={() => setMenuOpen(m => !m)}
-              aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-              aria-expanded={menuOpen}
-            >
-              {menuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
+            {/* Icons */}
+            <div className="flex items-center space-x-5">
+              <button
+                className="text-[#1E0A3C] hover:text-[#8B5CF6] transition-colors hidden md:block"
+                onClick={() => setSearchOpen(s => !s)}
+              >
+                <Search className="h-5 w-5" />
+              </button>
+              <Link href="/wishlist" className="text-[#1E0A3C] hover:text-[#8B5CF6] transition-colors relative hidden md:block">
+                <Heart className="h-5 w-5" />
+                {wishlistItems.length > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-[#5C17E5] text-white text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center">
+                    {wishlistItems.length}
+                  </span>
+                )}
+              </Link>
+              <button className="text-[#1E0A3C] hover:text-[#8B5CF6] transition-colors relative" onClick={() => setCartOpen(true)}>
+                <ShoppingBag className="h-5 w-5" />
+                {itemCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-[#5C17E5] text-white text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center">
+                    {itemCount}
+                  </span>
+                )}
+              </button>
+
+              <button
+                className="text-[#1E0A3C] hover:text-[#8B5CF6] transition-colors md:hidden"
+                onClick={() => setMenuOpen(m => !m)}
+              >
+                {menuOpen ? <X size={24} /> : <Menu size={24} />}
+              </button>
+            </div>
           </div>
         </div>
 
         {/* Search Bar */}
         {searchOpen && (
-          <div className={styles.searchBar}>
-            <div className={styles.searchInner}>
-              <Search size={16} className={styles.searchIcon} />
+          <div className="absolute top-20 left-0 w-full bg-white border-b border-[#D4C6FF]/30 py-4 px-4 shadow-soft">
+            <div className="max-w-3xl mx-auto relative flex items-center">
+              <Search size={18} className="absolute left-4 text-[#1E0A3C]/50" />
               <input
                 type="text"
-                placeholder="Rechercher des lunettes…"
+                placeholder="Search..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className={styles.searchInput}
+                className="w-full bg-[#F4F0FF] border-none rounded-full py-3 pl-12 pr-10 focus:outline-none focus:ring-2 focus:ring-[#8B5CF6] text-[#1E0A3C]"
                 autoFocus
                 onKeyDown={e => {
                   if (e.key === 'Enter' && searchQuery.trim()) {
@@ -134,59 +132,44 @@ export default function Navbar() {
                 }}
               />
               {searchQuery && (
-                <button onClick={() => setSearchQuery('')} className={styles.clearBtn} aria-label="Effacer">
-                  <X size={14} />
+                <button onClick={() => setSearchQuery('')} className="absolute right-4 text-[#1E0A3C]/50 hover:text-[#1E0A3C]">
+                  <X size={16} />
                 </button>
               )}
             </div>
           </div>
         )}
-      </header>
+      </nav>
 
-      {/* ── Mobile full-screen menu ── */}
+      {/* Mobile Menu */}
       {menuOpen && (
-        <div className={styles.mobileMenu} aria-label="Navigation mobile" role="dialog" aria-modal="true">
-          <nav className={styles.mobileNav}>
-            {NAV_LINKS.map((link, i) => (
+        <div className="fixed inset-0 top-20 z-40 bg-[#F4F0FF] overflow-y-auto">
+          <div className="flex flex-col p-6 space-y-6">
+            {NAV_LINKS.map(link => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`${styles.mobileLink} ${pathname === link.href ? styles.activeMobile : ''}`}
+                className="text-2xl font-bold text-[#1E0A3C] flex items-center justify-between border-b border-[#D4C6FF]/30 pb-4"
                 onClick={() => setMenuOpen(false)}
               >
-                <span className={styles.mobileLinkNum}>0{i + 1}</span>
                 {link.label}
-                <span className={styles.mobileLinkArrow}>
-                  <ArrowRight size={20} />
-                </span>
+                <ArrowRight size={20} className="text-[#8B5CF6]" />
               </Link>
             ))}
 
             <button
               onClick={() => { setSearchOpen(true); setMenuOpen(false); }}
-              className={styles.mobileExtraLink}
+              className="text-lg font-medium text-[#1E0A3C]/80 flex items-center pt-4"
             >
-              <Search size={22} className={styles.mobileExtraIcon} />
-              Rechercher
+              <Search size={20} className="mr-3" /> Search
             </button>
-
             <Link
               href="/wishlist"
               onClick={() => setMenuOpen(false)}
-              className={styles.mobileExtraLink}
+              className="text-lg font-medium text-[#1E0A3C]/80 flex items-center"
             >
-              <Heart size={22} className={styles.mobileExtraIcon} />
-              Favoris
-              {wishlistItems.length > 0 && (
-                <span className={styles.mobileBadge}>{wishlistItems.length}</span>
-              )}
+              <Heart size={20} className="mr-3" /> Wishlist ({wishlistItems.length})
             </Link>
-          </nav>
-
-          {/* Bottom bar */}
-          <div className={styles.mobileMenuBottom}>
-            <span className={styles.mobileMenuTag}>Nyvara · Tunisie</span>
-            <span className={styles.mobileMenuYear}>© 2026</span>
           </div>
         </div>
       )}

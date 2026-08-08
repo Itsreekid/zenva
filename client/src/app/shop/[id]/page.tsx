@@ -32,12 +32,21 @@ export default async function ProductPage({ params }: Props) {
   const product = productRows[0] as any;
   if (!product) notFound();
 
-  const relatedRows = await sql`
+  let relatedRows = await sql`
     SELECT p.*, json_build_object('id', c.id, 'name', c.name) AS categories
     FROM products p LEFT JOIN categories c ON c.id = p.category_id
     WHERE p.category_id = ${product.category_id ?? '00000000-0000-0000-0000-000000000000'}::uuid
       AND p.id != ${id}::uuid
     ORDER BY p.created_at DESC LIMIT 4`;
+
+  // Fallback: If no products in the exact same category, just show any 4 other products
+  if (relatedRows.length === 0) {
+    relatedRows = await sql`
+      SELECT p.*, json_build_object('id', c.id, 'name', c.name) AS categories
+      FROM products p LEFT JOIN categories c ON c.id = p.category_id
+      WHERE p.id != ${id}::uuid
+      ORDER BY p.created_at DESC LIMIT 4`;
+  }
 
   const gallery: { id: string; image_url: string }[] = galleryRows as any[];
   const related: Product[] = relatedRows as Product[];

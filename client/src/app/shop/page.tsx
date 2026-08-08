@@ -116,7 +116,7 @@ function ShopContent() {
           <p className={styles.eyebrow}>Notre Collection</p>
           <h1 className={styles.pageTitle}>Boutique</h1>
           <p className={styles.pageSubtitle}>
-            Découvrez des lunettes premium conçues pour le soleil tunisien
+            Découvrez notre collection d'appareils de coiffure et d'accessoires premium.
           </p>
         </div>
       </div>

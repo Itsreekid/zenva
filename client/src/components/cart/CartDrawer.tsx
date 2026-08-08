@@ -56,18 +56,18 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
 
       {/* Drawer panel */}
       <aside
-        className={`${styles.drawer} ${isOpen ? styles.open : ''}`}
+        className={`${styles.drawer} ${isOpen ? styles.open : ''} bg-white`}
         aria-label="Panier"
         role="dialog"
         aria-modal="true"
       >
         {/* Header */}
-        <div className={styles.header}>
-          <div className={styles.headerLeft}>
-            <ShoppingBag size={18} />
-            <span className={styles.title}>
+        <div className="bg-white px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <ShoppingBag size={20} className="text-[#1e1035]" />
+            <span className="text-lg font-bold text-[#1e1035]">
               Panier
-              {itemCount > 0 && <span className={styles.count}>({itemCount})</span>}
+              {itemCount > 0 && <span className="ml-1 text-sm font-medium text-gray-500">({itemCount})</span>}
             </span>
           </div>
           <div className={styles.headerActions}>
@@ -77,32 +77,36 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
               </button>
             )}
             <button className={styles.closeBtn} onClick={onClose} aria-label="Fermer le panier">
-              <X size={20} />
+              <X size={20} className="text-gray-500 hover:text-gray-800 transition-colors" />
             </button>
           </div>
         </div>
 
         {/* Content */}
-        <div className={styles.content}>
+        <div className="bg-white flex flex-col flex-1 overflow-y-auto h-full">
           {lastOrder && (
-            <div className={styles.trackingBanner}>
-              <div className={styles.trackingInfo}>
-                <Package size={16} />
+            <div className="flex items-center justify-between p-4 bg-purple-50/50 border-b border-purple-100">
+              <div className="flex items-center gap-2 text-sm font-medium text-gray-800">
+                <Package size={16} className="text-purple-600" />
                 <span>Suivi de commande</span>
               </div>
-              <Link href={`/track/${lastOrder}`} onClick={onClose} className={styles.trackingLink}>
+              <Link href={`/track/${lastOrder}`} onClick={onClose} className="text-xs font-bold text-purple-700 hover:text-purple-900 transition-colors uppercase tracking-wider">
                 Suivre →
               </Link>
             </div>
           )}
 
           {items.length === 0 ? (
-            <div className={styles.empty}>
-              <ShoppingBag size={48} className={styles.emptyIcon} />
-              <p className={styles.emptyTitle}>Votre panier est vide</p>
-              <p className={styles.emptyText}>Ajoutez des lunettes pour commencer vos achats.</p>
-              <Link href="/shop" onClick={onClose}>
-                <Button variant="primary" size="md">Boutique</Button>
+            <div className="flex flex-col items-center justify-center h-full text-center p-6">
+              <div className="w-20 h-20 mx-auto bg-purple-50 rounded-full flex items-center justify-center mb-4">
+                <ShoppingBag size={40} className="text-[#1e1035]" strokeWidth={1.5} />
+              </div>
+              <p className="text-2xl font-bold text-[#1e1035] mb-2">Votre panier est vide</p>
+              <p className="text-sm text-gray-500 mt-2 mb-6 text-center">Découvrez nos produits pour commencer vos achats.</p>
+              <Link href="/shop" onClick={onClose} className="w-full">
+                <button className="w-full max-w-[250px] mx-auto bg-[#1e1035] hover:bg-[#2a1748] text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 tracking-wide">
+                  BOUTIQUE
+                </button>
               </Link>
             </div>
           ) : (

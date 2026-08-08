@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { Heart, ShoppingBag, ArrowLeft, Star, Truck, RotateCcw, ShieldCheck, Minus, Plus, CheckCircle2, Sun, Eye, Zap } from 'lucide-react';
+import { Heart, ShoppingBag, ArrowLeft, ArrowRight, Star, Truck, RotateCcw, ShieldCheck, Minus, Plus, CheckCircle2, Sparkles, Banknote, Headset } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import ProductCard from '@/components/shop/ProductCard';
@@ -571,41 +571,41 @@ export default function ProductDetail({ product, gallery, related }: Props) {
               </div>
             )}
 
-            <div className={styles.actions}>
-              {/* Primary CTA — jump straight to checkout */}
+            {/* UX Action Buttons Structure */}
+            <div className="flex flex-col gap-3 w-full mt-6">
+              {/* Primary CTA */}
               <button
-                className={styles.buyNowBtn}
+                className="w-full bg-[#1e1035] hover:bg-[#2a1748] text-white font-bold py-4 px-6 rounded-xl shadow-md hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2 text-base tracking-wide disabled:opacity-50 disabled:cursor-not-allowed"
                 onClick={handleBuyNow}
                 disabled={!inStockBool}
               >
-                {selectedColors[0] && (
-                  <div style={{
-                    width: 16, height: 16, borderRadius: '50%',
-                    background: selectedColors[0].hex2 ? `linear-gradient(135deg, ${selectedColors[0].hex1} 50%, ${selectedColors[0].hex2} 50%)` : selectedColors[0].hex1,
-                    border: '2px solid rgba(255,255,255,0.4)',
-                    boxShadow: '0 0 0 1px rgba(0,0,0,0.1)'
-                  }} />
-                )}
-                <ShoppingBag size={18} />
-                Passer commande
+                <span>Passer la commande</span>
+                <ArrowRight size={20} />
               </button>
 
-              {/* Secondary — add to cart only */}
-              <button
-                className={`${styles.addBtn} ${inCart ? styles.addBtnIn : ''}`}
-                onClick={handleAddToCart}
-                disabled={!inStockBool}
-              >
-                {inCart ? 'Ajouté au panier ✓' : 'Ajouter au panier'}
-              </button>
+              {/* Secondary & Wishlist Row */}
+              <div className="flex items-center gap-3 w-full">
+                <button
+                  className="flex-1 border-2 border-[#1e1035] text-[#1e1035] hover:bg-purple-50 font-semibold py-3 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                  onClick={handleAddToCart}
+                  disabled={!inStockBool}
+                >
+                  <ShoppingBag size={20} />
+                  <span>{inCart ? 'Ajouté au panier ✓' : 'Ajouter au panier'}</span>
+                </button>
 
-              <button
-                className={`${styles.wishBtn} ${wishlisted ? styles.wishBtnActive : ''}`}
-                onClick={handleWishlist}
-              >
-                <Heart size={16} fill={wishlisted ? 'currentColor' : 'none'} />
-                {wishlisted ? 'Retiré des favoris' : 'Ajouter aux favoris'}
-              </button>
+                <button
+                  className={`h-[50px] w-[50px] shrink-0 border rounded-xl transition-colors flex items-center justify-center ${
+                    wishlisted
+                      ? 'border-pink-500 bg-pink-50 text-pink-600'
+                      : 'border-gray-200 hover:border-pink-300 hover:bg-pink-50 text-gray-600 hover:text-pink-600'
+                  }`}
+                  onClick={handleWishlist}
+                  title="Ajouter aux favoris"
+                >
+                  <Heart size={20} fill={wishlisted ? 'currentColor' : 'none'} />
+                </button>
+              </div>
             </div>
 
             {/* Trust badges */}
@@ -636,28 +636,52 @@ export default function ProductDetail({ product, gallery, related }: Props) {
         </div>
 
         {/* ══════════ PRODUCT HIGHLIGHTS STRIP ══════════ */}
-        <div className={styles.highlightStrip}>
-          <div className={styles.highlightItem}>
-            <div className={styles.highlightIcon}><Sun size={22} /></div>
-            <p className={styles.highlightLabel}>Protection UV400</p>
-          </div>
-          <div className={styles.highlightItem}>
-            <div className={styles.highlightIcon}><Eye size={22} /></div>
-            <p className={styles.highlightLabel}>Lentilles Polarisées</p>
-          </div>
-          <div className={styles.highlightItem}>
-            <div className={styles.highlightIcon}><Zap size={22} /></div>
-            <p className={styles.highlightLabel}>Anti-Reflets HD</p>
-          </div>
-          <div className={styles.highlightItem}>
-            <div className={styles.highlightIcon}><ShieldCheck size={22} /></div>
-            <p className={styles.highlightLabel}>Anti-Rayures</p>
-          </div>
-          <div className={styles.highlightItem}>
-            <div className={styles.highlightIcon}><Truck size={22} /></div>
-            <p className={styles.highlightLabel}>Livraison Gratuite</p>
+        <div className="bg-[#1e1035] rounded-2xl p-8 mt-12 mb-8">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+            <div className="flex flex-col items-center">
+              <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-purple-400 mb-3">
+                <Sparkles size={22} />
+              </div>
+              <p className="text-xs font-bold text-white text-center uppercase tracking-wider">Qualité Premium</p>
+            </div>
+            <div className="flex flex-col items-center">
+              <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-purple-400 mb-3">
+                <Banknote size={22} />
+              </div>
+              <p className="text-xs font-bold text-white text-center uppercase tracking-wider">Paiement à la Livraison</p>
+            </div>
+            <div className="flex flex-col items-center">
+              <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-purple-400 mb-3">
+                <Truck size={22} />
+              </div>
+              <p className="text-xs font-bold text-white text-center uppercase tracking-wider">Livraison Rapide</p>
+            </div>
+            <div className="flex flex-col items-center">
+              <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-purple-400 mb-3">
+                <Headset size={22} />
+              </div>
+              <p className="text-xs font-bold text-white text-center uppercase tracking-wider">Service Client</p>
+            </div>
+            <div className="flex flex-col items-center">
+              <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-purple-400 mb-3">
+                <ShieldCheck size={22} />
+              </div>
+              <p className="text-xs font-bold text-white text-center uppercase tracking-wider">Garantie Satisfait</p>
+            </div>
           </div>
         </div>
+
+        {/* ══════════ RELATED PRODUCTS ══════════ */}
+        {related.length > 0 && (
+          <div className="mt-16 mb-16 max-w-7xl mx-auto px-4">
+            <h2 className="text-2xl font-extrabold text-[#1e1035] mb-8 text-left">Vous aimerez aussi</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {related.map(p => (
+                <ProductCard key={p.id} product={p} />
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* ══════════ DESCRIPTION + SPECS ══════════ */}
         {(product.description || specEntries.length > 0) && (
@@ -683,18 +707,6 @@ export default function ProductDetail({ product, gallery, related }: Props) {
                 </table>
               </div>
             )}
-          </div>
-        )}
-
-        {/* ══════════ RELATED PRODUCTS ══════════ */}
-        {related.length > 0 && (
-          <div className={styles.relatedSection}>
-            <h2 className={styles.sectionTitle}>Vous aimerez aussi</h2>
-            <div className={styles.relatedGrid}>
-              {related.map(p => (
-                <ProductCard key={p.id} product={p} />
-              ))}
-            </div>
           </div>
         )}
 

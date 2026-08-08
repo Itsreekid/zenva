@@ -185,11 +185,25 @@ export default function AdminProductsPage() {
 
     setSubmitting(false);
     if (!error) {
+      const savedProductId = editingProduct ? editingProduct.id : resJson.data?.id;
+      
+      // If new product, save all pending gallery images
+      if (!editingProduct && savedProductId && galleryImages.length > 0) {
+        for (let i = 0; i < galleryImages.length; i++) {
+          await fetch(`/api/products/${savedProductId}/images`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ image_url: galleryImages[i].image_url, sort_order: i })
+          }).catch(err => console.error('Failed to save gallery image:', err));
+        }
+      }
+
       setModalOpen(false);
       setFormData(emptyForm);
       setEditingProduct(null);
+      setGalleryImages([]);
       fetchAll();
-      showAdminSuccess('Produit enregistré avec succès !');
+      showAdminSuccess(editingProduct ? 'Produit modifié avec succès !' : 'Produit ajouté avec succès !');
     } else {
       showAdminError(error.message);
     }
@@ -209,20 +223,35 @@ export default function AdminProductsPage() {
 
   // ── Gallery upload — direct R2 upload ─────────────────────────────────────
   const handleGalleryFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file || !editingProduct) return;
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
 
     try {
       setGalleryError('');
       setGalleryPhase('uploading');
-      const publicUrl = await uploadImageToR2(file, 'gallery');
-      const nextOrder = galleryImages.length;
-      const imgRes = await fetch(`/api/products/${editingProduct.id}/images`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image_url: publicUrl, sort_order: nextOrder }) });
-      const imgJson = await imgRes.json();
-      const img = imgJson.data;
-      const dbErr = imgRes.ok ? null : { message: imgJson.error };
-      if (dbErr) throw dbErr;
-      setGalleryImages(prev => [...prev, img as GalleryImage]);
+      
+      const newImages = [];
+      let currentOrder = galleryImages.length;
+      
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const publicUrl = await uploadImageToR2(file, 'gallery');
+        
+        if (editingProduct) {
+          const imgRes = await fetch(`/api/products/${editingProduct.id}/images`, { 
+            method: 'POST', 
+            headers: { 'Content-Type': 'application/json' }, 
+            body: JSON.stringify({ image_url: publicUrl, sort_order: currentOrder }) 
+          });
+          const imgJson = await imgRes.json();
+          if (!imgRes.ok) throw new Error(imgJson.error);
+          newImages.push(imgJson.data as GalleryImage);
+        } else {
+          newImages.push({ id: `temp-${Date.now()}-${i}`, image_url: publicUrl, sort_order: currentOrder });
+        }
+        currentOrder++;
+      }
+      setGalleryImages(prev => [...prev, ...newImages]);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue';
       setGalleryError(message);
@@ -234,7 +263,13 @@ export default function AdminProductsPage() {
 
   const handleGalleryDelete = async (id: string) => {
     const imgToDelete = galleryImages.find(img => img.id === id);
+    if (!imgToDelete) return;
     
+    if (id.startsWith('temp-')) {
+      setGalleryImages(prev => prev.filter(img => img.id !== id));
+      return;
+    }
+
     // Call server action to bypass RLS
     const res = await deleteProductImageAction(id);
     if (res.error) {
@@ -244,7 +279,7 @@ export default function AdminProductsPage() {
 
     setGalleryImages(prev => prev.filter(img => img.id !== id));
 
-    if (imgToDelete?.image_url) {
+    if (imgToDelete.image_url) {
       try {
         await fetch('/api/delete-image', {
           method: 'POST',
@@ -435,8 +470,21 @@ export default function AdminProductsPage() {
         isOpen={modalOpen}
         onClose={() => { setModalOpen(false); setEditingProduct(null); }}
         title={editingProduct ? `Éditer — ${editingProduct.title}` : 'Ajouter un produit'}
+        footer={
+          <button
+            type="submit"
+            form="product-form"
+            className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-4 rounded-lg shadow-md transition-colors duration-200"
+            disabled={submitting || uploadingImage || galleryPhase !== 'idle'}
+          >
+            {submitting ? 'Enregistrement...'
+              : uploadingImage ? 'Compression / Envoi...'
+              : editingProduct ? '💾 Enregistrer les modifications'
+              : 'AJOUTER LE PRODUIT'}
+          </button>
+        }
       >
-        <form onSubmit={handleSubmit} className={styles.form}>
+        <form id="product-form" onSubmit={handleSubmit} className="space-y-5">
           <div className={styles.inputGroup}>
             <label>Nom du produit</label>
             <input required type="text" className={styles.input} value={formData.title} onChange={set('title')} />
@@ -704,90 +752,79 @@ export default function AdminProductsPage() {
           </div>
 
           {/* ── Gallery (edit mode only) ── */}
-          {editingProduct && (
-            <div className={styles.inputGroup}>
-              <label>
-                <ImageIcon size={14} style={{ display: 'inline', marginRight: 6 }} />
-                Photos supplémentaires
-              </label>
+          {/* Gallery Images Dropzone UI */}
+          <div className={styles.inputGroup}>
+            <label>Galerie d&apos;images (Optionnel)</label>
+            
+            <div 
+              className="w-full border-2 border-dashed border-gray-300 rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-gray-50 hover:border-purple-500 transition-colors"
+              onClick={() => galleryPhase === 'idle' && galleryInputRef.current?.click()}
+              style={{ opacity: galleryPhase !== 'idle' ? 0.7 : 1 }}
+            >
+              <input
+                ref={galleryInputRef}
+                type="file"
+                multiple
+                accept="image/*"
+                style={{ display: 'none' }}
+                onChange={handleGalleryFileChange}
+                disabled={galleryPhase !== 'idle'}
+              />
+              
+              {galleryPhase !== 'idle' ? (
+                <div className="flex flex-col items-center">
+                  <Loader2 size={32} className="animate-spin text-purple-600 mb-2" />
+                  <span className="text-sm font-medium text-purple-700">
+                    {galleryPhase === 'compressing' ? 'Compression en cours...' : 'Téléchargement vers R2...'}
+                  </span>
+                </div>
+              ) : (
+                <>
+                  <ImageIcon size={32} className="text-gray-400 mb-3" />
+                  <p className="font-medium text-gray-700 mb-1">Glissez plusieurs images ici</p>
+                  <p className="text-xs text-gray-500">ou cliquez pour parcourir (JPG, PNG, WebP)</p>
+                </>
+              )}
+            </div>
 
-              <div className={styles.galleryGrid}>
+            {/* Gallery Preview Grid */}
+            {galleryImages.length > 0 && (
+              <div className="grid grid-cols-4 sm:grid-cols-5 gap-3 mt-4">
                 {galleryImages.map(img => (
-                  <div key={img.id} className={styles.galleryThumb}>
+                  <div key={img.id} className="relative aspect-square rounded-lg overflow-hidden border border-gray-200 group bg-gray-50">
                     <Image
                       src={img.image_url}
-                      alt="Gallery image"
-                      width={80}
-                      height={80}
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      alt="Gallery thumbnail"
+                      fill
+                      className="w-full h-full object-cover"
                       loading="lazy"
                     />
                     <button
                       type="button"
-                      className={styles.galleryDelBtn}
-                      onClick={() => handleGalleryDelete(img.id)}
+                      className="absolute top-1 right-1 bg-white/90 hover:bg-red-50 text-red-500 rounded-full p-1 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                      onClick={(e) => { e.stopPropagation(); handleGalleryDelete(img.id); }}
                       title="Supprimer"
                     >
-                      <Trash2 size={12} />
+                      <Trash2 size={14} />
                     </button>
                   </div>
                 ))}
-
-                {/* Add button */}
-                <button
-                  type="button"
-                  className={styles.galleryAddBtn}
-                  onClick={() => galleryInputRef.current?.click()}
-                  disabled={galleryPhase !== 'idle'}
-                  title="Ajouter une photo"
-                >
-                  {galleryPhase !== 'idle' ? (
-                    <>
-                      <Loader2 size={20} className={styles.gallerySpinner} />
-                      <span style={{ fontSize: '11px' }}>
-                        {galleryPhase === 'compressing' ? 'Compression...' : 'Envoi R2...'}
-                      </span>
-                    </>
-                  ) : (
-                    <><PlusCircle size={20} /><span>Ajouter</span></>
-                  )}
-                </button>
-
-                <input
-                  ref={galleryInputRef}
-                  type="file"
-                  accept="image/*"
-                  style={{ display: 'none' }}
-                  onChange={handleGalleryFileChange}
-                />
               </div>
-              <p className={styles.galleryHint}>
-                Ces photos s&apos;affichent dans la galerie de la page produit.
+            )}
+            
+            {galleryError && (
+              <p role="alert" className="text-red-500 mt-2 text-sm">
+                {galleryError}
               </p>
-              {galleryError && (
-                <p role="alert" style={{ color: 'var(--color-error)', marginTop: '8px', fontSize: '12px' }}>
-                  {galleryError}
-                </p>
-              )}
-            </div>
-          )}
+            )}
+          </div>
 
           <div className={styles.inputGroup}>
             <label>Description</label>
             <textarea className={styles.input} rows={3} value={formData.description} onChange={set('description')} />
           </div>
 
-          <Button
-            type="submit"
-            variant="primary"
-            style={{ width: '100%', marginTop: '8px' }}
-            disabled={submitting || uploadingImage || galleryPhase !== 'idle'}
-          >
-            {submitting ? 'Enregistrement...'
-              : uploadingImage ? 'Compression / Envoi...'
-              : editingProduct ? '💾 Enregistrer les modifications'
-              : 'Ajouter le produit'}
-          </Button>
+
         </form>
       </Modal>
     </div>

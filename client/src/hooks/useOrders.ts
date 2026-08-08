@@ -9,7 +9,7 @@ export function useCategories() {
   const [loading, setLoading]       = useState(true);
 
   useEffect(() => {
-    fetch('/api/categories')
+    fetch('/api/categories', { cache: 'no-store' })
       .then(r => r.json())
       .then(({ data }) => { setCategories(data ?? []); setLoading(false); })
       .catch(() => setLoading(false));

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Trash2, Edit2 } from 'lucide-react';
 import type { Category } from '@/types';
 import { showAdminError } from '@/lib/admin-error';
 import adminStyles from '../admin.module.css';
@@ -15,7 +16,7 @@ export default function AdminCategoriesPage() {
   const [editName, setEditName]     = useState('');
 
   const fetchCategories = () => {
-    fetch('/api/categories')
+    fetch('/api/categories', { cache: 'no-store' })
       .then(r => r.json())
       .then(({ data }) => {
         if (data) setCategories(data as Category[]);
@@ -47,7 +48,15 @@ export default function AdminCategoriesPage() {
 
   const handleDelete = async (id: string, name: string | null) => {
     if (!confirm(`Supprimer la catégorie "${name}" ? Les produits liés ne seront pas supprimés.`)) return;
-    fetchCategories();
+    
+    const res = await fetch(`/api/categories/${id}`, { method: 'DELETE' });
+    const json = await res.json();
+    
+    if (res.ok) {
+      fetchCategories();
+    } else {
+      showAdminError(json.error);
+    }
   };
 
   if (loading) return <div className={adminStyles.contentArea}>Chargement...</div>;
@@ -101,11 +110,11 @@ export default function AdminCategoriesPage() {
                 <>
                   <span className={styles.catName}>{cat.name}</span>
                   <div className={styles.catActions}>
-                    <button className={styles.editBtn} onClick={() => { setEditId(cat.id); setEditName(cat.name ?? ''); }}>
-                      ✏️ Renommer
+                    <button className="p-1.5 text-nyvara-gold hover:bg-nyvara-gold/10 rounded-md transition-colors" onClick={() => { setEditId(cat.id); setEditName(cat.name ?? ''); }} title="Éditer">
+                      <Edit2 size={16} />
                     </button>
-                    <button className={styles.deleteBtn} onClick={() => handleDelete(cat.id, cat.name)}>
-                      🗑
+                    <button className="p-1.5 text-red-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors" onClick={() => handleDelete(cat.id, cat.name)} title="Supprimer">
+                      <Trash2 size={16} />
                     </button>
                   </div>
                 </>

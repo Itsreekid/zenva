@@ -54,16 +54,16 @@ function CartContent() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.inner}>
+      <div className={step === 'checkout' ? "w-full" : styles.inner}>
         {/* Header */}
-        <div className={styles.header}>
-          <h1 className={styles.title}>
+        <div className={step === 'checkout' ? "max-w-6xl mx-auto px-4 pt-6 pb-2 border-b border-gray-100 flex items-center justify-between" : styles.header}>
+          <h1 className={step === 'checkout' ? "text-xl md:text-2xl font-bold text-gray-900 flex items-center gap-3" : styles.title}>
             {step === 'checkout' && (
-              <button onClick={() => setStep('cart')} className={styles.backBtn} aria-label="Retour au panier">
+              <button onClick={() => setStep('cart')} className="flex items-center text-gray-500 hover:text-gray-900 transition-colors" aria-label="Retour au panier">
                 <ArrowLeft size={24} />
               </button>
             )}
-            <ShoppingBag size={28} />
+            <ShoppingBag size={step === 'checkout' ? 24 : 28} />
             {step === 'cart' ? 'Votre Panier' : 'Finaliser la commande'}
             {step === 'cart' && itemCount > 0 && <span className={styles.count}>{itemCount} articles</span>}
           </h1>
@@ -90,11 +90,19 @@ function CartContent() {
           </div>
         ) : (
           /* ── Cart content ── */
-          <div className={styles.content}>
-            {/* Left Column: Items or Checkout Form */}
-            <div className={styles.items}>
-              {step === 'cart' ? (
-                <>
+          <>
+            {step === 'checkout' ? (
+              <div className="bg-[#FAF8F5] min-h-screen">
+                <CheckoutForm onSuccess={(id) => {
+                  setOrderId(id);
+                  setStep('success');
+                  localStorage.setItem('nyvara_last_order', id);
+                }} />
+              </div>
+            ) : (
+              <div className={styles.content}>
+                {/* Left Column: Items */}
+                <div className={styles.items}>
                   <div className={styles.itemsHeader}>
                     <span>Produit</span>
                     <span>Qté</span>
@@ -107,25 +115,19 @@ function CartContent() {
                       ← Continuer vos achats
                     </Link>
                   </div>
-                </>
-              ) : (
-                <CheckoutForm onSuccess={(id) => {
-                  setOrderId(id);
-                  setStep('success');
-                  localStorage.setItem('nyvara_last_order', id);
-                }} />
-              )}
-            </div>
+                </div>
 
-            {/* Right Column: Summary sticky panel */}
-            <div className={styles.summaryPanel}>
-              <h2 className={styles.summaryTitle}>Récapitulatif</h2>
-              <OrderSummary 
-                onCheckoutTap={() => setStep('checkout')} 
-                showCheckoutBtn={step === 'cart'}
-              />
-            </div>
-          </div>
+                {/* Right Column: Summary sticky panel */}
+                <div className={styles.summaryPanel}>
+                  <h2 className={styles.summaryTitle}>Récapitulatif</h2>
+                  <OrderSummary 
+                    onCheckoutTap={() => setStep('checkout')} 
+                    showCheckoutBtn={step === 'cart'}
+                  />
+                </div>
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>
