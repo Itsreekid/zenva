@@ -230,7 +230,7 @@ export default function AdminProductsPage() {
       setGalleryError('');
       setGalleryPhase('uploading');
       
-      const newImages = [];
+      const newImages: GalleryImage[] = [];
       let currentOrder = galleryImages.length;
       
       for (let i = 0; i < files.length; i++) {
