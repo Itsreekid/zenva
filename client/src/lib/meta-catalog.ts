@@ -2,9 +2,9 @@ import type { Product } from '@/types';
 import { normalizeProductImageUrl } from '@/lib/r2';
 
 export const DEFAULT_GOOGLE_PRODUCT_CATEGORY =
-  'Apparel & Accessories > Clothing Accessories > Sunglasses';
+  'Apparel & Accessories > Clothing Accessories > hair tools';
 
-export const DEFAULT_BRAND = 'Nyvara';
+export const DEFAULT_BRAND = 'Zenva';
 
 export type MetaCatalogProduct = Pick<
   Product,
@@ -100,9 +100,9 @@ export function buildMetaCatalogXmlItem(
 ): string {
   const indent = options?.indent ?? '    ';
   const { regularPrice, salePrice, onSale } = getProductPricing(product);
-  const title = escXml(product.title ?? 'Nyvara Sunglasses');
-  const description = escXml(product.description ?? 'Lunettes de soleil de luxe — Nyvara Tunisia');
-  const link = escXml(`https://nyvara.net/shop/${product.id}`);
+  const title = escXml(product.title ?? 'Produits Zenva');
+  const description = escXml(product.description ?? 'Appareils de coiffure premium — Zenva');
+  const link = escXml(`https://zenva.tn/shop/${product.id}`);
   const imageLink = escXml(normalizeProductImageUrl(product.image_url));
   const availability = (product.stock ?? 0) > 0 ? 'in stock' : 'out of stock';
   const brand = escXml(product.brand ?? DEFAULT_BRAND);
@@ -110,7 +110,7 @@ export function buildMetaCatalogXmlItem(
   const categoryName = Array.isArray(product.categories)
     ? product.categories[0]?.name
     : product.categories?.name;
-  const productType = escXml(categoryName ?? 'sunglasses');
+  const productType = escXml(categoryName ?? 'hair tools');
   const gender = mapGender(product.gender);
 
   const priceBlock = onSale
@@ -160,12 +160,12 @@ export function buildMetaCatalogCsvRow(product: MetaCatalogProduct, galleryUrls:
   return [
     esc(product.id),
     esc(product.title ?? ''),
-    esc(product.description ?? 'Lunettes de soleil Nyvara'),
+    esc(product.description ?? 'Appareils de coiffure Zenva'),
     esc((product.stock ?? 0) > 0 ? 'in stock' : 'out of stock'),
     esc('new'),
     esc(formatMetaPrice(onSale ? regularPrice : salePrice)),
     esc(onSale ? formatMetaPrice(salePrice) : ''),
-    esc(`https://nyvara.net/shop/${product.id}`),
+    esc(`https://zenva.tn/shop/${product.id}`),
     esc(normalizeProductImageUrl(product.image_url)),
     esc(additionalImages.join(',')),
     esc(product.brand ?? DEFAULT_BRAND),

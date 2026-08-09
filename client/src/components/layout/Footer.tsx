@@ -23,12 +23,11 @@ export default function Footer() {
           />
         </div>
         <div className="flex space-x-6 mb-4 md:mb-0">
-          <a href="#" className="text-sm text-[#1E0A3C]/80 hover:text-[#5C17E5] transition-colors">Hair Tools</a>
-          <a href="#" className="text-sm text-[#1E0A3C]/80 hover:text-[#5C17E5] transition-colors">Accessories</a>
-          <a href="#" className="text-sm text-[#1E0A3C]/80 hover:text-[#5C17E5] transition-colors">Epilators</a>
-          <a href="#" className="text-sm text-[#1E0A3C]/80 hover:text-[#5C17E5] transition-colors">Dryers</a>
+          <a href="#" className="text-sm text-[#1E0A3C]/80 hover:text-[#5C17E5] transition-colors">Boutique</a>
+          <a href="#" className="text-sm text-[#1E0A3C]/80 hover:text-[#5C17E5] transition-colors">Épilateurs</a>
+          <a href="#" className="text-sm text-[#1E0A3C]/80 hover:text-[#5C17E5] transition-colors">Sèche-cheveux</a>
         </div>
-        <p className="text-sm text-[#1E0A3C]/60">&copy; {new Date().getFullYear()} Zenva. All rights reserved.</p>
+        <p className="text-sm text-[#1E0A3C]/60">&copy; {new Date().getFullYear()} Zenva. Tous droits réservés.</p>
       </div>
     </footer>
   );

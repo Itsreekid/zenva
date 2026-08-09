@@ -58,7 +58,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
     const gallery = await sql`SELECT image_url FROM product_images WHERE product_id = ${id}`;
     
     const r2PublicUrl = (process.env.R2_PUBLIC_URL ?? 'https://pub-96ecbfcde03642529999eddf062d31f5.r2.dev').replace(/\/$/, '');
-    const bucket = process.env.R2_BUCKET_NAME ?? 'nyvara';
+    const bucket = process.env.R2_BUCKET_NAME ?? 'zenva';
     
     const urlsToDelete = [];
     if (product && product.image_url) urlsToDelete.push(product.image_url);

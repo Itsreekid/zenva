@@ -357,12 +357,12 @@ export default function AdminProductsPage() {
                     </td>
                     <td className="px-4 py-2 text-center">
                       {p.discount != null
-                        ? <span className="inline-flex items-center justify-center px-2 py-1 rounded-md text-xs font-bold bg-nyvara-gold/10 text-nyvara-gold">-{Math.round(p.discount)}%</span>
+                        ? <span className="inline-flex items-center justify-center px-2 py-1 rounded-md text-xs font-bold bg-zenva-gold/10 text-zenva-gold">-{Math.round(p.discount)}%</span>
                         : <span className="text-gray-400">—</span>}
                     </td>
                     <td className="px-4 py-2">
                       <div className="flex items-center justify-center gap-2">
-                        <button className="p-1.5 text-nyvara-gold hover:bg-nyvara-gold/10 rounded-md transition-colors" onClick={() => openEditModal(p)} title="Éditer">
+                        <button className="p-1.5 text-zenva-gold hover:bg-zenva-gold/10 rounded-md transition-colors" onClick={() => openEditModal(p)} title="Éditer">
                           <Edit2 size={16} />
                         </button>
                         <button className="p-1.5 text-red-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors" onClick={() => handleDelete(p.id)} title="Supprimer">
@@ -401,7 +401,7 @@ export default function AdminProductsPage() {
                     <div className="mt-1 flex items-center gap-2">
                       <span className="font-medium text-gray-900">{Number(p.final_price ?? p.price ?? 0).toFixed(3)} TND</span>
                       {p.discount != null && (
-                        <span className="text-xs font-bold bg-nyvara-gold/10 text-nyvara-gold px-1.5 py-0.5 rounded">-{Math.round(p.discount)}%</span>
+                        <span className="text-xs font-bold bg-zenva-gold/10 text-zenva-gold px-1.5 py-0.5 rounded">-{Math.round(p.discount)}%</span>
                       )}
                     </div>
                   </div>
@@ -432,7 +432,7 @@ export default function AdminProductsPage() {
           <div className="flex items-center gap-2">
             <span className="text-sm text-gray-700 hidden sm:block">Lignes par page :</span>
             <select
-              className="text-sm border-gray-300 rounded-md py-1 pl-2 pr-8 focus:ring-nyvara-gold focus:border-nyvara-gold"
+              className="text-sm border-gray-300 rounded-md py-1 pl-2 pr-8 focus:ring-zenva-gold focus:border-zenva-gold"
               value={pageSize}
               onChange={e => { setPageSize(Number(e.target.value)); setPage(0); }}
             >

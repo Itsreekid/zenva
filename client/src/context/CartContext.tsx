@@ -108,7 +108,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   // Load from localStorage on mount
   useEffect(() => {
-    const saved = localStorage.getItem('nyvara_cart');
+    const saved = localStorage.getItem('zenva_cart');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -123,7 +123,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     // Skip saving empty initial state before hydration if possible, 
     // but here we just save whenever it changes.
-    localStorage.setItem('nyvara_cart', JSON.stringify(state));
+    localStorage.setItem('zenva_cart', JSON.stringify(state));
   }, [state]);
 
   const addItem        = useCallback((product: Product, selected_color?: ColorOption) => dispatch({ type: 'ADD_ITEM', product, selected_color }), []);

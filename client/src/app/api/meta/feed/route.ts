@@ -3,7 +3,7 @@ import { sql } from '@/lib/db';
 import { buildMetaCatalogXmlItem } from '@/lib/meta-catalog';
 import type { MetaCatalogProduct } from '@/lib/meta-catalog';
 
-const SITE_URL = 'https://nyvara.net';
+const SITE_URL = 'https://zenva.tn';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
@@ -24,9 +24,9 @@ export async function GET() {
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
   <channel>
-    <title>Nyvara ? Catalogue Produits</title>
+    <title>Zenva ? Catalogue Produits</title>
     <link>${SITE_URL}</link>
-    <description>Meta Dynamic Ads Catalog ? Nyvara Sunglasses Tunisia</description>
+    <description>Meta Dynamic Ads Catalog ? Produits Zenva Tunisia</description>
 ${items}
   </channel>
 </rss>`;

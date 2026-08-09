@@ -50,7 +50,7 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
   // Load persisted wishlist from LocalStorage on mount
   useEffect(() => {
     try {
-      const stored = localStorage.getItem('nyvara_wishlist');
+      const stored = localStorage.getItem('zenva_wishlist');
       if (stored) {
         const items: Product[] = JSON.parse(stored);
         dispatch({ type: 'SYNC', items });
@@ -63,7 +63,7 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
   // Persist wishlist to LocalStorage whenever it changes
   useEffect(() => {
     try {
-      localStorage.setItem('nyvara_wishlist', JSON.stringify(state.items));
+      localStorage.setItem('zenva_wishlist', JSON.stringify(state.items));
     } catch (e) {
       console.error('Failed to write wishlist to LocalStorage', e);
     }

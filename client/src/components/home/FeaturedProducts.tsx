@@ -44,16 +44,16 @@ export default function FeaturedProducts() {
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
       <div className="flex flex-col md:flex-row justify-between items-end mb-10">
         <div>
-          <h2 className="text-3xl font-bold mb-2 text-[#1E0A3C]">Professional Hair Tools</h2>
-          <p className="text-[#1E0A3C]/70">Salon-grade technology designed for your daily routine.</p>
+          <h2 className="text-3xl font-bold mb-2 text-[#1E0A3C]">Appareils Professionnels</h2>
+          <p className="text-[#1E0A3C]/70">Une technologie de qualité salon conçue pour votre routine quotidienne.</p>
         </div>
         
         {/* Category Tabs */}
         <div className="hidden space-x-2 mt-6 md:mt-0 bg-[#EBE4FF]/50 p-1 rounded-full border border-[#D4C6FF]/30 overflow-x-auto hide-scroll">
-          <button className="px-6 py-2 rounded-full bg-white shadow-sm text-sm font-semibold whitespace-nowrap border border-[#D4C6FF]/50 text-[#1E0A3C]">All Tools</button>
-          <button className="px-6 py-2 rounded-full hover:bg-[#EBE4FF] text-[#1E0A3C]/70 text-sm font-medium transition-colors whitespace-nowrap">Stylers</button>
-          <button className="px-6 py-2 rounded-full hover:bg-[#EBE4FF] text-[#1E0A3C]/70 text-sm font-medium transition-colors whitespace-nowrap">Dryers</button>
-          <button className="px-6 py-2 rounded-full hover:bg-[#EBE4FF] text-[#1E0A3C]/70 text-sm font-medium transition-colors whitespace-nowrap">Epilators</button>
+          <button className="px-6 py-2 rounded-full bg-white shadow-sm text-sm font-semibold whitespace-nowrap border border-[#D4C6FF]/50 text-[#1E0A3C]">Tous les appareils</button>
+          <button className="px-6 py-2 rounded-full hover:bg-[#EBE4FF] text-[#1E0A3C]/70 text-sm font-medium transition-colors whitespace-nowrap">Lisseurs</button>
+          <button className="px-6 py-2 rounded-full hover:bg-[#EBE4FF] text-[#1E0A3C]/70 text-sm font-medium transition-colors whitespace-nowrap">Sèche-cheveux</button>
+          <button className="px-6 py-2 rounded-full hover:bg-[#EBE4FF] text-[#1E0A3C]/70 text-sm font-medium transition-colors whitespace-nowrap">Épilateurs</button>
         </div>
       </div>
 
@@ -78,7 +78,7 @@ export default function FeaturedProducts() {
               <div key={product.id} className="group bg-white rounded-2xl p-4 border border-[#D4C6FF]/40 hover:border-[#5C17E5]/50 transition-all duration-300 hover:shadow-soft flex flex-col h-full">
               <Link href={`/shop/${product.id}`} className="relative aspect-square rounded-xl overflow-hidden mb-4 bg-[#EBE4FF]/50 block">
                 {product.bestseller && (
-                  <div className="absolute top-3 left-3 bg-[#5C17E5] text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider z-10">Bestseller</div>
+                  <div className="absolute top-3 left-3 bg-[#5C17E5] text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider z-10">Best-seller</div>
                 )}
                 <img 
                   src={product.image_url || "https://placehold.co/400x400/EBE4FF/1E0A3C?text=Image"} 

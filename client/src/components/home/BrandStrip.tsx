@@ -24,7 +24,7 @@ const FEATURES = [
         <line x1="28" y1="14" x2="31" y2="11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
       </svg>
     ),
-    title: 'Montures Premium',
+    title: 'Matériaux Premium',
     desc: 'Acétate durable & métaux légers',
   },
   {
@@ -35,7 +35,7 @@ const FEATURES = [
         <path d="M8 16 Q8 10 16 10 Q24 10 24 16" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
       </svg>
     ),
-    title: 'Verres Polarisés',
+    title: 'Technologie Ionique',
     desc: 'Élimine les reflets pour une clarté cristalline',
   },
   {
@@ -58,7 +58,7 @@ export default function BrandStrip() {
     <section className={styles.section}>
       <div className={styles.inner}>
         <div className={styles.header}>
-          <p className={styles.eyebrow}>Pourquoi Nyvara</p>
+          <p className={styles.eyebrow}>Pourquoi Zenva</p>
           <h2 className={styles.headline}>Tout peut être personnalisé</h2>
         </div>
         <div className={styles.grid}>

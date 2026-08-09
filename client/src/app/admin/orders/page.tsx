@@ -335,7 +335,7 @@ export default function AdminOrdersPage() {
         <input
           type="text"
           placeholder="Rechercher par nom de client ou téléphone..."
-          className="w-full bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-nyvara-gold focus:border-nyvara-gold block px-4 py-3 pr-10 shadow-sm"
+          className="w-full bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-zenva-gold focus:border-zenva-gold block px-4 py-3 pr-10 shadow-sm"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
@@ -367,14 +367,14 @@ export default function AdminOrdersPage() {
         </div>
 
         {someSelected && (
-          <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end bg-nyvara-gold/10 px-4 py-2 rounded-lg border border-nyvara-gold/20">
-            <span className="flex items-center gap-2 text-sm font-medium text-nyvara-gold">
+          <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end bg-zenva-gold/10 px-4 py-2 rounded-lg border border-zenva-gold/20">
+            <span className="flex items-center gap-2 text-sm font-medium text-zenva-gold">
               <CheckSquare size={16} />
               {selected.size} {selected.size > 1 ? 'sélectionnées' : 'sélectionnée'}
             </span>
             <div className="flex gap-2">
               <button 
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-nyvara-charcoal hover:bg-black rounded-md transition-colors" 
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-zenva-charcoal hover:bg-black rounded-md transition-colors" 
                 onClick={archiveSelected}
               >
                 {viewArchived ? <><ArchiveRestore size={14} /> Désarchiver</> : <><Archive size={14} /> Archiver</>}
@@ -397,7 +397,7 @@ export default function AdminOrdersPage() {
                 <th className="px-4 py-3 w-10">
                   <input
                     type="checkbox"
-                    className="w-4 h-4 text-nyvara-gold bg-gray-100 border-gray-300 rounded focus:ring-nyvara-gold focus:ring-2 cursor-pointer"
+                    className="w-4 h-4 text-zenva-gold bg-gray-100 border-gray-300 rounded focus:ring-zenva-gold focus:ring-2 cursor-pointer"
                     checked={allSelected}
                     onChange={toggleSelectAll}
                     title="Tout sélectionner"
@@ -420,11 +420,11 @@ export default function AdminOrdersPage() {
                 const isChecked = selected.has(order.id);
 
                 return (
-                  <tr key={order.id} className={`hover:bg-gray-50/80 transition-colors group ${isChecked ? 'bg-nyvara-gold/5' : ''}`}>
+                  <tr key={order.id} className={`hover:bg-gray-50/80 transition-colors group ${isChecked ? 'bg-zenva-gold/5' : ''}`}>
                     <td className="px-4 py-2">
                       <input
                         type="checkbox"
-                        className="w-4 h-4 text-nyvara-gold bg-gray-100 border-gray-300 rounded focus:ring-nyvara-gold focus:ring-2 cursor-pointer"
+                        className="w-4 h-4 text-zenva-gold bg-gray-100 border-gray-300 rounded focus:ring-zenva-gold focus:ring-2 cursor-pointer"
                         checked={isChecked}
                         onChange={() => toggleSelect(order.id)}
                       />
@@ -436,7 +436,7 @@ export default function AdminOrdersPage() {
                       <StatusDropdown value={order.call_status ?? 'pending'} onChange={newStatus => updateCallStatus(order.id, newStatus)} />
                     </td>
                     <td className="px-4 py-2">
-                      <button className="flex items-center gap-1.5 px-3 py-1 text-sm font-medium text-nyvara-gold bg-nyvara-gold/10 hover:bg-nyvara-gold/20 rounded-md transition-colors" onClick={() => { setSelectedOrder(order); setIsDrawerOpen(true); }}>
+                      <button className="flex items-center gap-1.5 px-3 py-1 text-sm font-medium text-zenva-gold bg-zenva-gold/10 hover:bg-zenva-gold/20 rounded-md transition-colors" onClick={() => { setSelectedOrder(order); setIsDrawerOpen(true); }}>
                         <ShoppingBag size={14} /> {itemCount} article{itemCount !== 1 ? 's' : ''}
                       </button>
                     </td>
@@ -460,7 +460,7 @@ export default function AdminOrdersPage() {
                         >
                           <Truck size={16} />
                         </button>
-                        <button className="p-1.5 text-nyvara-gold hover:bg-nyvara-gold/10 rounded-md transition-colors" onClick={() => { setSelectedOrder(order); setIsDrawerOpen(true); }} title="Voir les détails">
+                        <button className="p-1.5 text-zenva-gold hover:bg-zenva-gold/10 rounded-md transition-colors" onClick={() => { setSelectedOrder(order); setIsDrawerOpen(true); }} title="Voir les détails">
                           <Eye size={16} />
                         </button>
                       </div>
@@ -483,7 +483,7 @@ export default function AdminOrdersPage() {
               <label className="flex items-center gap-2 text-sm font-medium text-gray-700">
                 <input
                   type="checkbox"
-                  className="w-4 h-4 text-nyvara-gold bg-gray-100 border-gray-300 rounded focus:ring-nyvara-gold focus:ring-2 cursor-pointer"
+                  className="w-4 h-4 text-zenva-gold bg-gray-100 border-gray-300 rounded focus:ring-zenva-gold focus:ring-2 cursor-pointer"
                   checked={allSelected}
                   onChange={toggleSelectAll}
                 />
@@ -495,12 +495,12 @@ export default function AdminOrdersPage() {
             const isChecked = selected.has(order.id);
             const itemCount = order.order_items?.length ?? 0;
             return (
-              <div key={order.id} className={`p-4 space-y-4 ${isChecked ? 'bg-nyvara-gold/5' : ''}`}>
+              <div key={order.id} className={`p-4 space-y-4 ${isChecked ? 'bg-zenva-gold/5' : ''}`}>
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-start gap-3">
                     <input
                       type="checkbox"
-                      className="mt-1 w-4 h-4 text-nyvara-gold bg-gray-100 border-gray-300 rounded focus:ring-nyvara-gold focus:ring-2 cursor-pointer"
+                      className="mt-1 w-4 h-4 text-zenva-gold bg-gray-100 border-gray-300 rounded focus:ring-zenva-gold focus:ring-2 cursor-pointer"
                       checked={isChecked}
                       onChange={() => toggleSelect(order.id)}
                     />
@@ -534,7 +534,7 @@ export default function AdminOrdersPage() {
                     >
                       <Truck size={16} />
                     </button>
-                    <button className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-white bg-nyvara-charcoal hover:bg-black rounded-md transition-colors" onClick={() => { setSelectedOrder(order); setIsDrawerOpen(true); }}>
+                    <button className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-white bg-zenva-charcoal hover:bg-black rounded-md transition-colors" onClick={() => { setSelectedOrder(order); setIsDrawerOpen(true); }}>
                       <Eye size={14} /> Détails ({itemCount})
                     </button>
                   </div>
@@ -552,7 +552,7 @@ export default function AdminOrdersPage() {
           <div className="flex items-center gap-2">
             <span className="text-sm text-gray-700 hidden sm:block">Lignes par page :</span>
             <select
-              className="text-sm border-gray-300 rounded-md py-1 pl-2 pr-8 focus:ring-nyvara-gold focus:border-nyvara-gold"
+              className="text-sm border-gray-300 rounded-md py-1 pl-2 pr-8 focus:ring-zenva-gold focus:border-zenva-gold"
               value={pageSize}
               onChange={e => { setPageSize(Number(e.target.value)); setPage(0); }}
             >

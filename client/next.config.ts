@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
       {
         // Cloudflare R2 / CDN custom domain (production)
         protocol: 'https',
-        hostname: 'assets.nyvara.com',
+        hostname: 'assets.zenva.tn',
         pathname: '/**',
       },
     ],
@@ -95,7 +95,7 @@ const nextConfig: NextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://vkrgfqjsixjsieqzykcx.supabase.co https://pub-96ecbfcde03642529999eddf062d31f5.r2.dev https://pub-1989025d399243728338454aa5c0b4bb.r2.dev https://assets.nyvara.com https://*.facebook.com https://*.facebook.net https://*.fbcdn.net; font-src 'self' https://fonts.gstatic.com; connect-src 'self' http://localhost:* ws://localhost:* https://*.supabase.co wss://*.supabase.co https://vkrgfqjsixjsieqzykcx.supabase.co wss://vkrgfqjsixjsieqzykcx.supabase.co https://pub-96ecbfcde03642529999eddf062d31f5.r2.dev https://pub-1989025d399243728338454aa5c0b4bb.r2.dev https://*.r2.cloudflarestorage.com https://assets.nyvara.com https://*.facebook.com https://*.facebook.net https://*.fbcdn.net https://*.run.app https://*.on.aws; frame-src 'self' https://*.facebook.com;"
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://vkrgfqjsixjsieqzykcx.supabase.co https://pub-96ecbfcde03642529999eddf062d31f5.r2.dev https://pub-1989025d399243728338454aa5c0b4bb.r2.dev https://assets.zenva.tn https://*.facebook.com https://*.facebook.net https://*.fbcdn.net; font-src 'self' https://fonts.gstatic.com; connect-src 'self' http://localhost:* ws://localhost:* https://*.supabase.co wss://*.supabase.co https://vkrgfqjsixjsieqzykcx.supabase.co wss://vkrgfqjsixjsieqzykcx.supabase.co https://pub-96ecbfcde03642529999eddf062d31f5.r2.dev https://pub-1989025d399243728338454aa5c0b4bb.r2.dev https://*.r2.cloudflarestorage.com https://assets.zenva.tn https://*.facebook.com https://*.facebook.net https://*.fbcdn.net https://*.run.app https://*.on.aws; frame-src 'self' https://*.facebook.com;"
           }
         ],
       },

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'À propos — Nyvara Sunglasses',
-  description: 'Découvrez l\'histoire de Nyvara, créateur de lunettes de soleil de luxe personnalisées en Tunisie.',
+  title: 'À propos — Produits Zenva',
+  description: 'Découvrez l\'histoire de Zenva, créateur de appareils de coiffure de luxe personnalisées en Tunisie.',
 };
 
 export default function AboutPage() {
@@ -23,22 +23,22 @@ export default function AboutPage() {
         marginBottom: '40px',
         letterSpacing: '0.05em'
       }}>
-        À Propos de Nyvara
+        À Propos de Zenva
       </h1>
       
       <div style={{ fontSize: '1.15rem', color: '#555', marginBottom: '40px', textAlign: 'center', fontStyle: 'italic' }}>
-        "La façon dont vous voyez le jour. Créez des lunettes au style unique."
+        "La façon dont vous voyez le jour. Créez des coiffures au style unique."
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '30px', fontSize: '1.05rem', color: '#333' }}>
         <p>
-          Fondée en Tunisie, <strong>Nyvara</strong> est née de la passion pour le design contemporain et l’artisanat d’art. 
-          Nous croyons que les lunettes de soleil ne sont pas simplement un accessoire, mais le reflet de votre personnalité et de votre vision unique.
+          Fondée en Tunisie, <strong>Zenva</strong> est née de la passion pour le design contemporain et l’artisanat d’art. 
+          Nous croyons que les appareils de coiffure ne sont pas simplement un accessoire, mais le reflet de votre personnalité et de votre vision unique.
         </p>
 
         <p>
-          Chaque paire de lunettes Nyvara est conçue avec une attention méticuleuse portée aux détails, alliant des matériaux haut de gamme 
-          et une protection UV optimale. Notre concept exclusif de carrousel interactif vous permet d’explorer différentes teintes et montures 
+          Chaque appareil de coiffure Zenva est conçue avec une attention méticuleuse portée aux détails, alliant des matériaux haut de gamme 
+          et un contrôle thermique optimal. Notre concept exclusif vous permet d’explorer différents styles et appareils 
           pour trouver la pièce parfaite qui complètera votre look.
         </p>
 
@@ -60,10 +60,10 @@ export default function AboutPage() {
           color: 'var(--color-gold)',
           marginBottom: '8px'
         }}>
-          Nyvara Tunisia
+          Zenva Tunisia
         </div>
         <p style={{ fontSize: '0.9rem', color: '#777', margin: 0 }}>
-          Lunettes de soleil de luxe &amp; Style sur mesure.
+          appareils de coiffure de luxe &amp; Style sur mesure.
         </p>
       </div>
     </div>

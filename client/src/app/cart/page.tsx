@@ -82,7 +82,7 @@ function CartContent() {
             </div>
             <h2 className={styles.emptyTitle}>Votre panier est vide</h2>
             <p className={styles.emptyText}>
-              Ajoutez des lunettes à votre panier et elles apparaîtront ici.
+              Ajoutez des articles à votre panier et ils apparaîtront ici.
             </p>
             <Link href="/shop">
               <Button variant="primary" size="lg">Commencer à acheter</Button>
@@ -96,7 +96,7 @@ function CartContent() {
                 <CheckoutForm onSuccess={(id) => {
                   setOrderId(id);
                   setStep('success');
-                  localStorage.setItem('nyvara_last_order', id);
+                  localStorage.setItem('zenva_last_order', id);
                 }} />
               </div>
             ) : (

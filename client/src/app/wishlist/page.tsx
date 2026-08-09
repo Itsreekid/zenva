@@ -19,7 +19,7 @@ export default function WishlistPage() {
         </div>
         <h1 className={styles.title}>Vos favoris</h1>
         <p className={styles.subtitle}>
-          Retrouvez ici toutes les lunettes que vous avez sélectionnées.
+          Retrouvez ici tous les articles que vous avez sélectionnés.
         </p>
       </header>
 
@@ -32,7 +32,7 @@ export default function WishlistPage() {
             </div>
             <h2 className={styles.emptyTitle}>Votre liste est vide</h2>
             <p className={styles.emptyText}>
-              Vous n'avez pas encore ajouté de lunettes à vos favoris. Explorez notre collection et cliquez sur le cœur pour sauvegarder vos modèles préférés.
+              Vous n'avez pas encore ajouté d'articles à vos favoris. Explorez notre collection et cliquez sur le cœur pour sauvegarder vos modèles préférés.
             </p>
             <Link href="/shop">
               <Button variant="primary" size="lg">Découvrir la collection</Button>

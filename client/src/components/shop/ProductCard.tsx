@@ -43,7 +43,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
     addItem(product);
     fbEvent.addToCart({
       content_ids:  [String(product.id)],
-      content_name: product.title ?? 'Sunglasses',
+      content_name: product.title ?? 'Produit',
       value:        Number(discountedPrice ?? product.final_price ?? product.price ?? 0),
     });
     // ── Trending: log add-to-cart ─────────────────────────────────────
@@ -65,7 +65,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
       addToWishlist(product);
       fbEvent.addToWishlist({
         content_ids:  [String(product.id)],
-        content_name: product.title ?? 'Sunglasses',
+        content_name: product.title ?? 'Produit',
         value:        Number(discountedPrice ?? product.final_price ?? product.price ?? 0),
       });
     }
@@ -106,7 +106,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400 font-bold text-xl tracking-widest">
-              NYVARA
+              ZENVA
             </div>
           )}
 

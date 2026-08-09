@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Disallow: /admin/
 
-Sitemap: https://nyvara.net/sitemap.xml
+Sitemap: https://zenva.tn/sitemap.xml

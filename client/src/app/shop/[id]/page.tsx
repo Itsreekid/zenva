@@ -13,8 +13,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const rows = await sql`SELECT title, description FROM products WHERE id = ${id} LIMIT 1`;
   const data = rows[0] as any;
   return {
-    title: data?.title ? `${data.title} — NYVARA` : 'Produit — NYVARA',
-    description: data?.description ?? 'Découvrez notre collection de lunettes de luxe.',
+    title: data?.title ? `${data.title} — ZENVA` : 'Produit — ZENVA',
+    description: data?.description ?? 'Découvrez notre collection d'appareils de coiffure premium.',
   };
 }
 

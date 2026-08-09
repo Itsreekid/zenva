@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard, ShoppingCart, Package,
-  LogOut, Tag, Menu, X, Users, Megaphone, TrendingUp,
+  LogOut, Tag, Menu, X, Users, Megaphone, TrendingUp, Home,
 } from 'lucide-react';
 import { logoutAction } from '@/app/admin/actions';
 import { useOrderNotification } from '@/hooks/useOrderNotification';
@@ -77,6 +77,7 @@ export default function AdminShell({ role, children }: Props) {
 
         <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto scrollbar-thin scrollbar-thumb-white/20">
           {isAdmin && <NavLink href="/admin" icon={LayoutDashboard} exact>Tableau de bord</NavLink>}
+          {isAdmin && <NavLink href="/admin/accueil" icon={Home}>Accueil</NavLink>}
           <NavLink href="/admin/orders" icon={ShoppingCart}>Commandes</NavLink>
           {isAdmin && <NavLink href="/admin/products" icon={Package}>Produits</NavLink>}
           {isAdmin && <NavLink href="/admin/categories" icon={Tag}>Catégories</NavLink>}

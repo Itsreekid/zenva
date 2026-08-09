@@ -13,7 +13,7 @@ export default function GenericTrackPage() {
 
   // Auto-redirect if they have a recent order in localStorage
   useEffect(() => {
-    const lastOrder = localStorage.getItem('nyvara_last_order');
+    const lastOrder = localStorage.getItem('zenva_last_order');
     if (lastOrder) {
       router.replace(`/track/${lastOrder}`);
     } else {

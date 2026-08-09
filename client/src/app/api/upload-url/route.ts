@@ -18,7 +18,7 @@ const ALLOWED_MIME_TYPES = new Set([
 export async function POST(request: Request) {
   try {
     const cookieStore = await cookies();
-    const role = cookieStore.get('nyvara_admin_session')?.value;
+    const role = cookieStore.get('zenva_admin_session')?.value;
 
     if (role !== 'admin') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });

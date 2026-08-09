@@ -9,7 +9,7 @@ const FRAME_STYLES = [
   {
     id: 'wayfarer',
     name: 'Wayfarer',
-    description: 'Montures carrées iconiques avec une silhouette audacieuse et inétemporelle.',
+    description: 'Appareils premium iconiques avec une silhouette audacieuse et inétemporelle.',
     shape: (
       <svg viewBox="0 0 260 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="10" y="15" width="100" height="70" rx="8" fill="none" stroke="currentColor" strokeWidth="5"/>
@@ -25,7 +25,7 @@ const FRAME_STYLES = [
   {
     id: 'round',
     name: 'Rond Classique',
-    description: 'Montures circulaires douces avec une personnalité rétro-chic.',
+    description: 'Brosses lissantes douces avec une personnalité rétro-chic.',
     shape: (
       <svg viewBox="0 0 260 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <circle cx="65"  cy="50" r="45" fill="none" stroke="currentColor" strokeWidth="5"/>
@@ -41,7 +41,7 @@ const FRAME_STYLES = [
   {
     id: 'aviator',
     name: 'Aviateur',
-    description: "Verres en larme classiques nés du patrimoine de l'aviation.",
+    description: "Technologie de pointe nés du patrimoine de l'aviation.",
     shape: (
       <svg viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M20 35 Q20 95 65 95 Q110 95 110 35 Q110 15 65 15 Q20 15 20 35Z" fill="none" stroke="currentColor" strokeWidth="5"/>
@@ -89,10 +89,10 @@ export default function FrameCarousel() {
 
       <div className={styles.inner}>
         <div className={styles.textCol}>
-          <p className={styles.eyebrow}>Choisissez Votre Monture</p>
-          <h2 className={styles.headline}>CHOISISSEZ VOTRE<br />STYLE DE MONTURE</h2>
+          <p className={styles.eyebrow}>Choisissez Votre Appareil</p>
+          <h2 className={styles.headline}>CHOISISSEZ VOTRE<br />STYLE D'APPAREIL</h2>
           <p className={styles.sub}>
-            Choisissez votre style de lunettes préféré<br />
+            Choisissez votre style de coiffure préféré<br />
             et faites-en votre propre style.
           </p>
           <Link href={`/shop`} className={styles.cta}>

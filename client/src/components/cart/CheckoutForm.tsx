@@ -117,8 +117,8 @@ const handleSubmit = async (e: React.FormEvent) => {
       const contents = buildPurchaseContents(items);
 
       // Save user data for EMQ improvements
-      localStorage.setItem('nyvara_user_email', formData.email);
-      localStorage.setItem('nyvara_user_phone', formData.telephone);
+      localStorage.setItem('zenva_user_email', formData.email);
+      localStorage.setItem('zenva_user_phone', formData.telephone);
 
       // Fire Purchase on both client pixel + server CAPI for reliable attribution
       await trackPurchase({
@@ -346,7 +346,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                         </span>
                       </div>
                       <div className="flex-1">
-                        <h4 className="text-sm font-medium text-gray-900 line-clamp-1">{item.product.title ?? 'Lunettes'}</h4>
+                        <h4 className="text-sm font-medium text-gray-900 line-clamp-1">{item.product.title ?? 'appareils'}</h4>
                         {item.selected_color?.name && <p className="text-xs text-gray-500 mt-0.5">Couleur: {item.selected_color.name}</p>}
                       </div>
                       <div className="text-sm font-medium text-gray-900 shrink-0">

@@ -3,7 +3,7 @@ import AdminShell from '@/components/admin/AdminShell';
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies();
-  const role = cookieStore.get('nyvara_admin_session')?.value;
+  const role = cookieStore.get('zenva_admin_session')?.value;
 
   // No session → render login page bare (no sidebar/header)
   if (!role) {

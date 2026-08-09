@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
       ? body.items.map((item: any) => `${item.quantity}x ${item.product_title || item.name}`).join(', ')
       : "Luxury Eyewear";
 
-    // Map Nyvara order fields → Cosmos fields with safe city formatting
+    // Map Zenva order fields → Cosmos fields with safe city formatting
     const cosmosPayload = {
       name: body.customer_name,
       phone: body.phone,

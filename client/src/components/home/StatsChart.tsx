@@ -12,10 +12,10 @@ export default function StatsChart() {
   }, []);
 
   const stats = [
-    { label: "Heat Damage Reduction", value: 87 },
-    { label: "Customer Satisfaction", value: 96 },
-    { label: "Frizz Control", value: 92 },
-    { label: "Long-lasting Style", value: 89 }
+    { label: "Réduction des dommages thermiques", value: 87 },
+    { label: "Satisfaction client", value: 96 },
+    { label: "Contrôle des frisottis", value: 92 },
+    { label: "Tenue longue durée", value: 89 }
   ];
 
   return (
@@ -26,11 +26,11 @@ export default function StatsChart() {
         <div className="lg:w-1/3">
           <div className="inline-flex items-center space-x-2 bg-[#EBE4FF] px-3 py-1 rounded-full mb-4">
             <Activity className="h-4 w-4 text-[#5C17E5]" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#5C17E5]">Clinically Proven</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#5C17E5]">Prouvé cliniquement</span>
           </div>
-          <h2 className="text-3xl font-bold mb-4 text-[#1E0A3C]">Why Our Tools Win</h2>
+          <h2 className="text-3xl font-bold mb-4 text-[#1E0A3C]">Pourquoi nos appareils se distinguent</h2>
           <p className="text-[#1E0A3C]/80 mb-6">
-            We don't just promise results; we measure them. Our smart sensors and ionic technology ensure your hair stays healthy, shiny, and perfectly styled.
+            Nous ne faisons pas que promettre des résultats, nous les mesurons. Nos capteurs intelligents et notre technologie ionique garantissent des cheveux sains, brillants et parfaitement coiffés.
           </p>
           
           {/* Progress Ring */}
@@ -59,7 +59,7 @@ export default function StatsChart() {
               </div>
             </div>
             <div>
-              <p className="font-bold text-[#1E0A3C]">Overall Rating</p>
+              <p className="font-bold text-[#1E0A3C]">Note globale</p>
               <div className="flex text-[#5C17E5]">
                 <Star className="w-4 h-4 fill-current" />
                 <Star className="w-4 h-4 fill-current" />

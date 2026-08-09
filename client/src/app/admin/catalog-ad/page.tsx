@@ -13,15 +13,15 @@ import {
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
-const SITE_URL = 'https://nyvara.net';
+const SITE_URL = 'https://zenva.tn';
 
 function buildXml(products: Product[], galleryByProduct: Record<string, string[]> = {}): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
   <channel>
-    <title>Nyvara — Catalogue Produits</title>
+    <title>Zenva — Catalogue Produits</title>
     <link>${SITE_URL}</link>
-    <description>Catalogue Meta Dynamic Ads — Nyvara Sunglasses</description>
+    <description>Catalogue Meta Dynamic Ads — Produits Zenva</description>
 ${products.map(p => buildMetaCatalogXmlItem(p, { galleryUrls: galleryByProduct[p.id] ?? [], indent: '  ' })).join('\n')}
   </channel>
 </rss>`;
@@ -72,7 +72,7 @@ export default function CatalogAdPage() {
   const [exported, setExported] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const FEED_URL = 'https://nyvara.net/api/meta/feed';
+  const FEED_URL = 'https://zenva.tn/api/meta/feed';
 
   const copyFeedUrl = () => {
     navigator.clipboard.writeText(FEED_URL).then(() => {
@@ -122,9 +122,9 @@ export default function CatalogAdPage() {
     const galleryByProduct = await fetchGalleryByProduct(selectedProducts.map(p => p.id));
 
     if (exportFormat === 'xml') {
-      downloadFile(buildXml(selectedProducts, galleryByProduct), `nyvara-catalog-${date}.xml`, 'application/xml');
+      downloadFile(buildXml(selectedProducts, galleryByProduct), `zenva-catalog-${date}.xml`, 'application/xml');
     } else {
-      downloadFile(buildCsv(selectedProducts, galleryByProduct), `nyvara-catalog-${date}.csv`, 'text/csv');
+      downloadFile(buildCsv(selectedProducts, galleryByProduct), `zenva-catalog-${date}.csv`, 'text/csv');
     }
     setExported(true);
   };
@@ -303,10 +303,10 @@ export default function CatalogAdPage() {
           <div className={styles.exportTitle}>📂 Structure Catalog Meta</div>
 
           <div className={styles.setsTree}>
-            <div className={styles.setsRoot}>📦 Nyvara Catalog (1 seul catalogue)</div>
+            <div className={styles.setsRoot}>📦 Zenva Catalog (1 seul catalogue)</div>
             <div className={styles.setsChildren}>
-              <div className={styles.setsChild}><span className={styles.setsIcon}>🕶️</span> Sunglasses</div>
-              <div className={styles.setsChild}><span className={styles.setsIcon}>💡</span> Blue Light Glasses</div>
+              <div className={styles.setsChild}><span className={styles.setsIcon}>🕶️</span> hair tools</div>
+              <div className={styles.setsChild}><span className={styles.setsIcon}>💡</span> Blue Light hair tools</div>
               <div className={styles.setsChild}><span className={styles.setsIcon}>⌚</span> Watches</div>
               <div className={styles.setsChild}><span className={styles.setsIcon}>🆕</span> New Arrivals</div>
               <div className={styles.setsChild}><span className={styles.setsIcon}>⭐</span> Best Sellers</div>
@@ -318,7 +318,7 @@ export default function CatalogAdPage() {
             <ol className={styles.stepsList}>
               <li>Dans <strong>Meta Catalog Manager</strong>, ouvrez votre catalogue</li>
               <li>Cliquez sur <strong>Product Sets → Créer un ensemble</strong></li>
-              <li>Filtrez par <strong>product_type</strong> (ex: <code>sunglasses</code>)</li>
+              <li>Filtrez par <strong>product_type</strong> (ex: <code>hair tools</code>)</li>
               <li>Chaque catégorie Supabase devient un Product Set automatiquement</li>
               <li>Utilisez ces ensembles dans vos <strong>campagnes Dynamic Ads</strong></li>
             </ol>

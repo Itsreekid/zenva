@@ -36,7 +36,7 @@ export default function CartItem({ item }: CartItemProps) {
 
       {/* Info */}
       <div className="flex-1 flex flex-col justify-center">
-        <p className="text-sm font-bold text-[#1e1035] line-clamp-1">{product.title ?? 'Sunglasses'}</p>
+        <p className="text-sm font-bold text-[#1e1035] line-clamp-1">{product.title ?? 'hair tools'}</p>
         
         {product.categories?.name && (
           <p className="text-xs text-gray-500 mt-0.5">{product.categories.name}</p>

@@ -10,9 +10,8 @@ import { useWishlist } from '@/context/WishlistContext';
 import CartDrawer from '@/components/cart/CartDrawer';
 
 const NAV_LINKS = [
-  { href: '/', label: 'Home' },
-  { href: '/shop', label: 'Hair Tools' },
-  { href: '/track', label: 'Accessories' },
+  { href: '/', label: 'Accueil' },
+  { href: '/shop', label: 'Boutique' },
 ];
 
 export default function Navbar() {
@@ -120,7 +119,7 @@ export default function Navbar() {
               <Search size={18} className="absolute left-4 text-[#1E0A3C]/50" />
               <input
                 type="text"
-                placeholder="Search..."
+                placeholder="Rechercher..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 className="w-full bg-[#F4F0FF] border-none rounded-full py-3 pl-12 pr-10 focus:outline-none focus:ring-2 focus:ring-[#8B5CF6] text-[#1E0A3C]"
@@ -157,18 +156,26 @@ export default function Navbar() {
               </Link>
             ))}
 
+            {/* Skincare (Soon) - Unclickable */}
+            <div className="text-2xl font-bold text-[#1E0A3C]/40 flex items-center justify-between border-b border-[#D4C6FF]/30 pb-4 cursor-default">
+              <div className="relative inline-block">
+                Skincare
+                <span className="absolute -top-1 -right-14 bg-[#D4C6FF]/50 text-[#1E0A3C] text-[10px] font-bold px-2 py-0.5 rounded-full">SOON</span>
+              </div>
+            </div>
+
             <button
               onClick={() => { setSearchOpen(true); setMenuOpen(false); }}
               className="text-lg font-medium text-[#1E0A3C]/80 flex items-center pt-4"
             >
-              <Search size={20} className="mr-3" /> Search
+              <Search size={20} className="mr-3" /> Recherche
             </button>
             <Link
               href="/wishlist"
               onClick={() => setMenuOpen(false)}
               className="text-lg font-medium text-[#1E0A3C]/80 flex items-center"
             >
-              <Heart size={20} className="mr-3" /> Wishlist ({wishlistItems.length})
+              <Heart size={20} className="mr-3" /> Favoris ({wishlistItems.length})
             </Link>
           </div>
         </div>

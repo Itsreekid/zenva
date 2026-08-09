@@ -24,7 +24,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
-      setLastOrder(localStorage.getItem('nyvara_last_order'));
+      setLastOrder(localStorage.getItem('zenva_last_order'));
     } else {
       document.body.style.overflow = '';
     }

@@ -13,7 +13,7 @@ function generateRandomId(): string {
   });
 }
 
-const DEVICE_ID_KEY = 'nyvara_device_id';
+const DEVICE_ID_KEY = 'zenva_device_id';
 const DEVICE_ID_VERSION = 'v1';
 
 /**

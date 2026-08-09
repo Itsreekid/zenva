@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Nous contacter — Nyvara Sunglasses',
-  description: 'Prenez contact avec l\'équipe Nyvara. Nous sommes à votre écoute pour toute question ou demande de support.',
+  title: 'Nous contacter — Produits Zenva',
+  description: 'Prenez contact avec l\'équipe Zenva. Nous sommes à votre écoute pour toute question ou demande de support.',
 };
 
 export default function ContactPage() {
@@ -124,7 +124,7 @@ export default function ContactPage() {
         gap: '8px'
       }}>
         <div>📍 Tunis, Tunisie</div>
-        <div>✉️ <a href="mailto:contact@nyvara.tn" style={{ color: 'var(--color-gold)', textDecoration: 'none' }}>contact@nyvara.tn</a></div>
+        <div>✉️ <a href="mailto:contact@zenva.tn" style={{ color: 'var(--color-gold)', textDecoration: 'none' }}>contact@zenva.tn</a></div>
       </div>
     </div>
   );

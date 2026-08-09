@@ -52,11 +52,11 @@ export default function FacebookPixel() {
           s.parentNode.insertBefore(t,s)}(window, document,'script',
           'https://connect.facebook.net/en_US/fbevents.js');
 
-          var guestCookie = document.cookie.match(/(^|;)\\s*nyvara_guest_id\\s*=\\s*([^;]+)/);
-          var guestId = guestCookie ? guestCookie[2] : localStorage.getItem('nyvara_guest_id');
+          var guestCookie = document.cookie.match(/(^|;)\\s*zenva_guest_id\\s*=\\s*([^;]+)/);
+          var guestId = guestCookie ? guestCookie[2] : localStorage.getItem('zenva_guest_id');
           
-          var em = localStorage.getItem('nyvara_user_email');
-          var ph = localStorage.getItem('nyvara_user_phone');
+          var em = localStorage.getItem('zenva_user_email');
+          var ph = localStorage.getItem('zenva_user_phone');
           
           var am = { external_id: guestId };
           if (em) am.em = em.toLowerCase().trim();
@@ -94,7 +94,7 @@ export function generateEventId(): string {
 
 function fireClient(event: string, params?: Record<string, unknown>, eventId?: string) {
   if (typeof window !== 'undefined' && (window as any).fbq) {
-    const guestCookie = document.cookie.match(/(^|;)\s*nyvara_guest_id\s*=\s*([^;]+)/);
+    const guestCookie = document.cookie.match(/(^|;)\s*zenva_guest_id\s*=\s*([^;]+)/);
     const guestId = guestCookie ? guestCookie[2] : undefined;
     const options: Record<string, string> = {};
     if (eventId) options.eventID = eventId;
@@ -107,10 +107,10 @@ function fireClient(event: string, params?: Record<string, unknown>, eventId?: s
 async function fireServer(eventName: string, params: Record<string, unknown>, eventId: string) {
   if (typeof window === 'undefined') return;
   try {
-    const guestCookie = document.cookie.match(/(^|;)\s*nyvara_guest_id\s*=\s*([^;]+)/);
-    const guestId = guestCookie ? guestCookie[2] : (localStorage.getItem('nyvara_guest_id') || undefined);
-    const em = localStorage.getItem('nyvara_user_email') || undefined;
-    const ph = localStorage.getItem('nyvara_user_phone') || undefined;
+    const guestCookie = document.cookie.match(/(^|;)\s*zenva_guest_id\s*=\s*([^;]+)/);
+    const guestId = guestCookie ? guestCookie[2] : (localStorage.getItem('zenva_guest_id') || undefined);
+    const em = localStorage.getItem('zenva_user_email') || undefined;
+    const ph = localStorage.getItem('zenva_user_phone') || undefined;
 
     await fetch('/api/meta/events', {
       method: 'POST',

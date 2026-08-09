@@ -12,7 +12,7 @@ export function middleware(request: NextRequest) {
   let response = NextResponse.next();
 
   if (isAdminRoute) {
-    const role = request.cookies.get('nyvara_admin_session')?.value;
+    const role = request.cookies.get('zenva_admin_session')?.value;
 
     // ── Not logged in ──────────────────────────────────────────────────────
     if (!role) {
@@ -34,9 +34,9 @@ export function middleware(request: NextRequest) {
   }
 
   // Set first-party guest tracking cookie
-  if (!request.cookies.has('nyvara_guest_id')) {
+  if (!request.cookies.has('zenva_guest_id')) {
     const guestId = crypto.randomUUID();
-    response.cookies.set('nyvara_guest_id', guestId, {
+    response.cookies.set('zenva_guest_id', guestId, {
       path: '/',
       maxAge: 60 * 60 * 24 * 365, // 1 Year
       sameSite: 'lax',

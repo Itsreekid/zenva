@@ -110,7 +110,7 @@ export default function AdminCategoriesPage() {
                 <>
                   <span className={styles.catName}>{cat.name}</span>
                   <div className={styles.catActions}>
-                    <button className="p-1.5 text-nyvara-gold hover:bg-nyvara-gold/10 rounded-md transition-colors" onClick={() => { setEditId(cat.id); setEditName(cat.name ?? ''); }} title="Éditer">
+                    <button className="p-1.5 text-zenva-gold hover:bg-zenva-gold/10 rounded-md transition-colors" onClick={() => { setEditId(cat.id); setEditName(cat.name ?? ''); }} title="Éditer">
                       <Edit2 size={16} />
                     </button>
                     <button className="p-1.5 text-red-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors" onClick={() => handleDelete(cat.id, cat.name)} title="Supprimer">

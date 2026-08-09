@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
     const key = `${keyFolder}/${uniqueId}.${ext}`;
 
     // ── Upload to Cloudflare R2 ──────────────────────────────────────────────
-    const bucket = process.env.R2_BUCKET_NAME ?? 'nyvara';
+    const bucket = process.env.R2_BUCKET_NAME ?? 'zenva';
     const r2PublicUrl = (process.env.R2_PUBLIC_URL ?? 'https://pub-96ecbfcde03642529999eddf062d31f5.r2.dev').replace(/\/$/, '');
 
     const command = new PutObjectCommand({
