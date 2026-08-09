@@ -3,6 +3,13 @@
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { El_Messiri } from 'next/font/google';
+
+const elMessiri = El_Messiri({
+  subsets: ['arabic'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+});
 
 export default function PromoBanner() {
   const pathname = usePathname();
@@ -69,7 +76,7 @@ export default function PromoBanner() {
         {promoItems.map((_, index) => (
           <div key={`c1-${index}`} className="flex items-center">
             <span className="flex items-center pr-12 md:pr-16 text-base md:text-lg font-medium capitalize-first">
-              <span className="tracking-wide">{promo.promo_text.charAt(0).toUpperCase() + promo.promo_text.slice(1)}</span>
+              <span className={`tracking-wide ${elMessiri.className}`}>{promo.promo_text.charAt(0).toUpperCase() + promo.promo_text.slice(1)}</span>
               
               {/* Timer Badge Group */}
               <span className="flex items-center ml-12 md:ml-16 gap-2 md:gap-3">
@@ -86,7 +93,7 @@ export default function PromoBanner() {
         {promoItems.map((_, index) => (
           <div key={`c2-${index}`} className="flex items-center">
             <span className="flex items-center pr-12 md:pr-16 text-base md:text-lg font-medium capitalize-first">
-              <span className="tracking-wide">{promo.promo_text.charAt(0).toUpperCase() + promo.promo_text.slice(1)}</span>
+              <span className={`tracking-wide ${elMessiri.className}`}>{promo.promo_text.charAt(0).toUpperCase() + promo.promo_text.slice(1)}</span>
               
               {/* Timer Badge Group */}
               <span className="flex items-center ml-12 md:ml-16 gap-2 md:gap-3">
