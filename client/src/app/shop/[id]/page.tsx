@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = rows[0] as any;
   return {
     title: data?.title ? `${data.title} — ZENVA` : 'Produit — ZENVA',
-    description: data?.description ?? 'Découvrez notre collection d'appareils de coiffure premium.',
+    description: data?.description ?? "Découvrez notre collection d'appareils de coiffure premium.",
   };
 }
 
