@@ -28,8 +28,8 @@ export default function StatsChart() {
             <Activity className="h-4 w-4 text-[#5C17E5]" />
             <span className="text-xs font-semibold uppercase tracking-wider text-[#5C17E5]">Prouvé cliniquement</span>
           </div>
-          <h2 className="text-3xl font-bold mb-4 text-[#1E0A3C]">Pourquoi nos appareils se distinguent</h2>
-          <p className="text-[#1E0A3C]/80 mb-6">
+          <h2 className="text-3xl font-bold mb-4 text-[#1E0A3C] leading-[1.15]">Pourquoi nos appareils se distinguent</h2>
+          <p className="text-[#4A4A4A] mb-6 leading-relaxed text-[15px]">
             Nous ne faisons pas que promettre des résultats, nous les mesurons. Nos capteurs intelligents et notre technologie ionique garantissent des cheveux sains, brillants et parfaitement coiffés.
           </p>
           

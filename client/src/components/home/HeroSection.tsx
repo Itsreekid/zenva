@@ -1,22 +1,16 @@
 'use client';
 
-import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
-import heroImg from '@/hero.png';
+import heroImg from '@/hero_pic.jpeg';
 
 export default function HeroSection() {
   return (
-    <section className="bg-[#F4F0FF]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 flex flex-col lg:flex-row items-center gap-12">
-        
-        {/* Left Column (Text - 50% width) */}
-        <div className="lg:w-1/2 flex flex-col items-start justify-center">
-          <div className="inline-flex items-center space-x-2 bg-white px-4 py-2 rounded-full mb-8 border border-[#D4C6FF]/60 shadow-sm w-max">
-            <span className="h-2 w-2 rounded-full bg-[#8B5CF6] animate-pulse"></span>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#1E0A3C]">Nouveauté</span>
-          </div>
+    <section className="bg-[#FAF8FF] overflow-hidden pb-6">
+      <div className="max-w-7xl mx-auto flex flex-col items-center text-center">
 
-          <h1 className="text-5xl lg:text-7xl font-bold tracking-tight text-[#1E0A3C] leading-[1.1]">
+        {/* Text Area */}
+        <div className="flex flex-col items-center justify-center w-full max-w-3xl px-4 sm:px-6 lg:px-8 pb-6 pt-6">
+          <h1 className="text-[2.25rem] md:text-5xl lg:text-7xl font-bold tracking-tight text-[#1E0A3C] leading-[1.1] mb-5">
             Brushing de salon,<br />
             zéro dégât<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5C17E5] to-[#8B5CF6]">
@@ -24,27 +18,30 @@ export default function HeroSection() {
             </span>
           </h1>
 
-          <p className="text-lg text-[#1E0A3C]/80 mt-6 max-w-lg leading-relaxed">
-            Découvrez le Zenva AirStyler Pro. Utilisant un flux d'air de qualité aérospatiale pour sécher et coiffer simultanément sans chaleur extrême.
-          </p>
-
-          <div className="flex mt-8 w-full sm:w-auto">
-            <a href="/shop" className="bg-[#5C17E5] hover:bg-purple-700 text-white font-semibold py-3 px-6 rounded-full shadow-md transition-all duration-200 inline-flex items-center gap-2">
-              Acheter l'AirStyler Pro
-              <ArrowRight className="h-5 w-5" />
+          {/* Full-width premium button with inner highlight + glow */}
+          <div className="flex w-full px-0 md:px-0 md:justify-center mt-1">
+            <a
+              href="/shop"
+              className="w-full md:w-auto text-center bg-gradient-to-b from-[#6B23F5] to-[#5C17E5] hover:from-[#7730f7] hover:to-[#6B23F5] text-white font-semibold py-3.5 px-8 rounded-2xl transition-all duration-200 inline-flex items-center justify-center text-base tracking-wide"
+              style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.2), 0 6px 20px rgba(92,23,229,0.38)' }}
+            >
+              Shop now
             </a>
           </div>
         </div>
 
-        {/* Right Column (Image - 50% width) */}
-        <div className="lg:w-1/2 w-full relative">
-          <div className="relative aspect-[4/5] lg:aspect-square w-full rounded-3xl overflow-hidden shadow-2xl">
+        {/* Floating Hero Image — rounded + margins on mobile, edge-to-edge on desktop */}
+        <div className="w-full px-4 md:px-6 lg:px-8 max-w-5xl">
+          <div
+            className="relative w-full aspect-[3/2] sm:aspect-video lg:aspect-[21/9] overflow-hidden rounded-3xl md:rounded-3xl"
+            style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.08), 0 2px 8px rgba(92,23,229,0.07)' }}
+          >
             <Image
               src={heroImg}
               alt="Zenva AirStyler Pro"
               fill
-              className="object-cover w-full h-full hover:scale-105 transition-transform duration-1000 ease-out"
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover w-full h-full object-[center_20%]"
+              sizes="(max-width: 768px) calc(100vw - 32px), 100vw"
               placeholder="blur"
             />
           </div>
@@ -54,3 +51,4 @@ export default function HeroSection() {
     </section>
   );
 }
+

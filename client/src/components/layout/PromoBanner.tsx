@@ -65,7 +65,7 @@ export default function PromoBanner() {
   return (
     <Link
       href="/shop"
-      className="group flex w-full overflow-hidden whitespace-nowrap bg-gradient-to-r from-[#4A13B8] via-[#5C17E5] to-[#4A13B8] py-3 text-white cursor-pointer"
+      className="group flex w-full overflow-hidden whitespace-nowrap bg-gradient-to-r from-[#4A13B8] via-[#5C17E5] to-[#4A13B8] py-2 md:py-3 text-white cursor-pointer"
     >
       <div 
         className="flex w-full" 

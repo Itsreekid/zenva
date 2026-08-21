@@ -10,8 +10,8 @@ import { fbEvent, trackPurchase } from '@/components/analytics/FacebookPixel';
 import { buildPurchaseContents } from '@/lib/meta-purchase';
 
 const CITIES = [
-  'Ariana', 'Béja', 'Ben Arous', 'Bizerte', 'Gabès', 'Gafsa', 'Jendouba', 'Kairouan',
-  'Kasserine', 'Kebili', 'Le Kef', 'Mahdia', 'Manouba', 'Medenine', 'Monastir', 'Nabeul',
+  'Ariana', 'Beja', 'Ben Arous', 'Bizerte', 'Gabes', 'Jendouba', 'Kairouan',
+  'Kasserine', 'Kebili', 'LE Kef', 'Mahdia', 'Mannouba', 'Medenine', 'Monastir', 'Nabeul',
   'Sfax', 'Sidi Bouzid', 'Siliana', 'Sousse', 'Tataouine', 'Tozeur', 'Tunis', 'Zaghouan'
 ];
 

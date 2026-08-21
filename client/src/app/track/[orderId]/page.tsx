@@ -75,14 +75,14 @@ export default function TrackOrderPage() {
   const status = order.cosmos_status || 'pending';
   const hasBarcode = !!order.cosmos_barcode;
 
-  if (status === 'delivered' || status === 'Livré') {
+  if (['Livrer', 'Livrer paye', 'delivered'].includes(status)) {
     currentLevel = 5;
-  } else if (status === 'in-delivery' || status === 'shipped' || status === 'Tentative 1' || status === 'Tentative 2') {
+  } else if (['Enleve', 'A enlever', 'En cours', 'in-delivery'].includes(status)) {
     currentLevel = 4;
-  } else if (status === 'packed' || status === 'in-depot' || status === 'to-be-picked' || status === 'Au dépôt' || status === 'Emballé') {
+  } else if (['Au magasin', 'A verifier', 'packed'].includes(status)) {
     currentLevel = 3;
-  } else if (hasBarcode && (status === 'pending' || status === 'En attente')) {
-    // If it has a barcode, it means it was sent to Cosmos, so it's at least level 2 (Confirmée)
+  } else if (hasBarcode && ['En attente', 'pending'].includes(status)) {
+    // If it has a barcode, it means it was sent to Medayn, so it's at least level 2 (Confirmée)
     currentLevel = 2;
   } else {
     // 'pending' and no barcode means it is awaiting admin phone confirmation

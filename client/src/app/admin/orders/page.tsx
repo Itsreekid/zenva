@@ -16,17 +16,25 @@ import styles from './orders.module.css';
 const AUTO_SYNC_INTERVAL = 2 * 60 * 1000;
 
 const DELIVERY_STATUS: Record<string, { label: string; cls: string }> = {
-  pending:              { label: 'En attente',    cls: 'pending'    },
-  'to-be-picked':       { label: 'À ramasser',    cls: 'picking'    },
-  'in-depot':           { label: 'Au dépôt',      cls: 'depot'      },
-  'in-delivery':        { label: 'En livraison',  cls: 'delivering' },
-  'to-be-verified':     { label: 'À vérifier',    cls: 'verify'     },
-  'return-stock':       { label: 'Retour dépôt',  cls: 'returned'   },
-  delivered:            { label: 'Livré ✓',       cls: 'delivered'  },
-  'final-return':       { label: 'Retour final',  cls: 'returned'   },
-  'received-return':    { label: 'Retour reçu',   cls: 'returned'   },
-  'in-transfer':        { label: 'Inter-dépôt',   cls: 'transit'    },
-  'return-in-transfer': { label: 'Inter-retour',  cls: 'returned'   },
+  'En attente':         { label: 'En attente',       cls: 'pending'    },
+  'En cours':           { label: 'En cours',         cls: 'picking'    },
+  'Livrer':             { label: 'Livré ✓',          cls: 'delivered'  },
+  'Livrer paye':        { label: 'Livré & Payé',     cls: 'delivered'  },
+  'Echange':            { label: 'Échange',          cls: 'transit'    },
+  'Retour expediteur':  { label: 'Retour Expéditeur',cls: 'returned'   },
+  'Supprime':           { label: 'Supprimé',         cls: 'returned'   },
+  'Rtn client/agence':  { label: 'Retour Agence',    cls: 'returned'   },
+  'Au magasin':         { label: 'Au magasin',       cls: 'depot'      },
+  'Non Recu':           { label: 'Non Reçu',         cls: 'returned'   },
+  'Rtn depot':          { label: 'Retour Dépôt',     cls: 'returned'   },
+  'A enlever':          { label: 'À enlever',        cls: 'picking'    },
+  'Enleve':             { label: 'Enlevé',           cls: 'delivering' },
+  'A verifier':         { label: 'À vérifier',       cls: 'verify'     },
+  'Retour paye':        { label: 'Retour Payé',      cls: 'returned'   },
+  'Rtn definitif':      { label: 'Retour Définitif', cls: 'returned'   },
+  'Retour recu':        { label: 'Retour Reçu',      cls: 'returned'   },
+  'Inconnu':            { label: 'Inconnu',          cls: 'pending'    },
+  'pending':            { label: 'Non expédié',      cls: 'pending'    },
 };
 
 export interface OrderItem {
@@ -93,11 +101,11 @@ export default function AdminOrdersPage() {
 
   // ── Confirm & dispatch ─────────────────────────────────────────────────────
   const confirmOrderAndDispatch = async (order: OrderWithItems) => {
-    if (!confirm("Confirmer cette commande et l'envoyer à Cosmos ?")) return;
+    if (!confirm("Confirmer cette commande et l'envoyer à Medayn ?")) return;
     setSyncing(true);
     try {
       const quantity = (order.order_items ?? []).reduce((s, i) => s + (i.quantity || 1), 0);
-      const cosmosRes = await fetch('/api/cosmos/orders', {
+      const cosmosRes = await fetch('/api/medayn/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -124,8 +132,8 @@ export default function AdminOrdersPage() {
           }),
         });
         await fetchOrders();
-        showAdminSuccess('Commande confirmée et envoyée à Cosmos !');
-      } else { showAdminError('Erreur Cosmos: ' + await cosmosRes.text()); }
+        showAdminSuccess('Commande confirmée et envoyée à Medayn !');
+      } else { showAdminError('Erreur Medayn: ' + await cosmosRes.text()); }
     } catch (err: any) { showAdminError('Erreur: ' + err.message); }
     setSyncing(false);
   };
@@ -234,7 +242,7 @@ export default function AdminOrdersPage() {
   const syncDeliveryStatus = useCallback(async (silent = false) => {
     if (!silent) setSyncing(true);
     try {
-      const res = await fetch('/api/cosmos/sync', { method: 'POST' });
+      const res = await fetch('/api/medayn/sync', { method: 'POST' });
       const data = await res.json();
       if (res.ok && data.ok) {
         await fetchOrders();
@@ -455,7 +463,7 @@ export default function AdminOrdersPage() {
                         <button
                           className={`p-1.5 rounded-md transition-colors ${order.cosmos_barcode ? 'text-green-500 bg-green-50 cursor-default' : 'text-blue-500 hover:text-blue-600 hover:bg-blue-50'}`}
                           onClick={order.cosmos_barcode ? undefined : () => confirmOrderAndDispatch(order)}
-                          title={order.cosmos_barcode ? "Déjà envoyé à Cosmos" : "Envoyer à Cosmos"}
+                          title={order.cosmos_barcode ? "Déjà envoyé à Medayn" : "Envoyer à Medayn"}
                           disabled={!!order.cosmos_barcode}
                         >
                           <Truck size={16} />

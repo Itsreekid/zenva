@@ -3,6 +3,7 @@ import HeroSection from '@/components/home/HeroSection';
 import TrustBanner from '@/components/home/TrustBanner';
 import StatsChart from '@/components/home/StatsChart';
 import FeaturedProducts from '@/components/home/FeaturedProducts';
+import StickyMobileCTA from '@/components/home/StickyMobileCTA';
 
 export const metadata: Metadata = {
   title: 'Zenva — Appareils de Coiffure et Beauté',
@@ -13,6 +14,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <StickyMobileCTA />
       <TrustBanner />
       <StatsChart />
       <FeaturedProducts />

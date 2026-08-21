@@ -20,8 +20,8 @@ interface DrawerProps {
 }
 
 const CITIES = [
-  'Ariana', 'Béja', 'Ben Arous', 'Bizerte', 'Gabès', 'Gafsa', 'Jendouba', 'Kairouan',
-  'Kasserine', 'Kebili', 'Le Kef', 'Mahdia', 'Manouba', 'Medenine', 'Monastir', 'Nabeul',
+  'Ariana', 'Beja', 'Ben Arous', 'Bizerte', 'Gabes', 'Jendouba', 'Kairouan',
+  'Kasserine', 'Kebili', 'LE Kef', 'Mahdia', 'Mannouba', 'Medenine', 'Monastir', 'Nabeul',
   'Sfax', 'Sidi Bouzid', 'Siliana', 'Sousse', 'Tataouine', 'Tozeur', 'Tunis', 'Zaghouan'
 ];
 
@@ -277,7 +277,7 @@ export default function OrderDetailsDrawer({
                 </div>
                 <div className={styles.detailRow}>
                   <span className={styles.detailLabel}>Delivery Company</span>
-                  <span className={styles.detailValue}>Cosmos (Tunisie)</span>
+                  <span className={styles.detailValue}>Medayn Delivery</span>
                 </div>
                 <div className={styles.detailRow}>
                   <span className={styles.detailLabel}>Status</span>
